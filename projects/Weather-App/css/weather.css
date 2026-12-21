@@ -1,0 +1,587 @@
+/* ==========================================================
+   Weather App — Bento Studio UI (Synced with Amit Portfolio)
+   ========================================================== */
+:root {
+  --wx-bg: #070B14;
+  --wx-surface: #0D1322;
+  --wx-surface-2: #111827;
+  --wx-border: rgba(148, 163, 184, 0.14);
+  --wx-border-strong: rgba(56, 189, 248, 0.38);
+  --wx-ink: #F8FAFC;
+  --wx-ink-2: #CBD5E1;
+  --wx-muted: #94A3B8;
+  --wx-cyan: #38BDF8;
+  --wx-indigo: #6366F1;
+  --wx-amber: #FBBF24;
+  --wx-green: #34D399;
+  --wx-soft: rgba(56, 189, 248, 0.12);
+  --wx-shadow: 0 20px 44px rgba(2, 6, 23, 0.45);
+  --wx-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --wx-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html[data-theme-mode="light"] {
+  --wx-bg: #F8FAFC;
+  --wx-surface: #FFFFFF;
+  --wx-surface-2: #F1F5F9;
+  --wx-border: rgba(15, 23, 42, 0.1);
+  --wx-border-strong: rgba(2, 132, 199, 0.38);
+  --wx-ink: #0F172A;
+  --wx-ink-2: #334155;
+  --wx-muted: #64748B;
+  --wx-cyan: #0284C7;
+  --wx-indigo: #4F46E5;
+  --wx-amber: #D97706;
+  --wx-green: #059669;
+  --wx-soft: rgba(2, 132, 199, 0.1);
+  --wx-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.12), transparent 38%),
+    var(--wx-bg);
+  color: var(--wx-ink);
+  font-family: var(--wx-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.wx-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px 24px 48px;
+}
+
+/* Top Bar */
+.wx-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.wx-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wx-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--wx-cyan), var(--wx-indigo));
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-family: var(--wx-mono);
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 10px 24px rgba(56, 189, 248, 0.28);
+}
+
+.wx-brand h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.wx-brand p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--wx-muted);
+}
+
+.wx-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wx-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--wx-border);
+  background: var(--wx-surface);
+  color: var(--wx-ink);
+  font-family: var(--wx-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.16s ease, transform 0.16s ease, background 0.16s ease;
+}
+
+.wx-pill-btn:hover {
+  border-color: var(--wx-cyan);
+  transform: translateY(-1px);
+}
+
+.wx-pill-btn--primary {
+  background: var(--wx-soft);
+  border-color: var(--wx-border-strong);
+  color: var(--wx-cyan);
+}
+
+.wx-pill-btn--primary:hover {
+  background: linear-gradient(135deg, var(--wx-cyan), var(--wx-indigo));
+  border-color: transparent;
+  color: #fff;
+}
+
+/* Search & Quick Cities Bar */
+.wx-search-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: var(--wx-surface);
+  border: 1px solid var(--wx-border);
+  box-shadow: var(--wx-shadow);
+  margin-bottom: 20px;
+}
+
+.wx-search-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 320px;
+  max-width: 460px;
+}
+
+.wx-search-input {
+  width: 100%;
+  padding: 10px 14px 10px 38px;
+  border-radius: 12px;
+  border: 1px solid var(--wx-border);
+  background: var(--wx-surface-2);
+  color: var(--wx-ink);
+  font-family: var(--wx-sans);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.wx-search-input:focus {
+  border-color: var(--wx-cyan);
+  box-shadow: 0 0 0 3px var(--wx-soft);
+}
+
+.wx-search-ico {
+  position: absolute;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: var(--wx-muted);
+  pointer-events: none;
+}
+
+.wx-btn-search {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 0;
+  background: linear-gradient(135deg, var(--wx-cyan), var(--wx-indigo));
+  color: #fff;
+  font-family: var(--wx-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.wx-btn-search:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.wx-cities {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.wx-city-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--wx-border);
+  background: var(--wx-surface-2);
+  color: var(--wx-ink-2);
+  font-family: var(--wx-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.wx-city-chip:hover,
+.wx-city-chip.is-active {
+  background: var(--wx-soft);
+  border-color: var(--wx-cyan);
+  color: var(--wx-cyan);
+}
+
+/* Main Bento Grid */
+.wx-bento {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 20px;
+}
+
+.wx-card {
+  background: var(--wx-surface);
+  border: 1px solid var(--wx-border);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: var(--wx-shadow);
+  transition: border-color 0.2s ease;
+}
+
+.wx-card:hover {
+  border-color: var(--wx-border-strong);
+}
+
+/* Hero Current Weather Card */
+.wx-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.18), transparent 45%),
+    radial-gradient(circle at 15% 90%, rgba(99, 102, 241, 0.14), transparent 45%),
+    var(--wx-surface);
+}
+
+.wx-hero-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.wx-loc-name {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.wx-loc-meta {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  color: var(--wx-muted);
+  font-family: var(--wx-mono);
+}
+
+.wx-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  font-family: var(--wx-mono);
+  background: var(--wx-soft);
+  color: var(--wx-cyan);
+  border: 1px solid var(--wx-border-strong);
+}
+
+.wx-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--wx-green);
+  box-shadow: 0 0 8px var(--wx-green);
+}
+
+.wx-hero-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 22px 0;
+}
+
+.wx-temp-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.wx-temp {
+  font-size: clamp(3.4rem, 6vw, 4.8rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, var(--wx-ink) 35%, var(--wx-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wx-unit-sup {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--wx-cyan);
+  margin-top: 6px;
+}
+
+.wx-cond-text {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.wx-feels {
+  font-size: 0.86rem;
+  color: var(--wx-muted);
+  margin-top: 2px;
+}
+
+.wx-hero-icon {
+  width: 118px;
+  height: 118px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 12px 24px rgba(56, 189, 248, 0.25));
+  animation: wxFloat 5s ease-in-out infinite;
+}
+
+@keyframes wxFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.wx-hero-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--wx-border);
+  font-size: 0.84rem;
+  color: var(--wx-ink-2);
+  flex-wrap: wrap;
+}
+
+/* 6-Metric Bento Grid */
+.wx-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.wx-metric {
+  background: var(--wx-surface-2);
+  border: 1px solid var(--wx-border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.wx-metric:hover {
+  transform: translateY(-2px);
+  border-color: var(--wx-border-strong);
+}
+
+.wx-metric-lbl {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--wx-muted);
+}
+
+.wx-metric-val {
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-family: var(--wx-mono);
+  letter-spacing: -0.02em;
+}
+
+.wx-metric-sub {
+  font-size: 0.75rem;
+  color: var(--wx-muted);
+}
+
+/* Full-width Hourly & 7-Day Row */
+.wx-span-2 {
+  grid-column: 1 / -1;
+}
+
+.wx-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.wx-card-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.wx-hourly-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(84px, 1fr);
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.wx-hourly-strip::-webkit-scrollbar {
+  height: 6px;
+}
+
+.wx-hourly-strip::-webkit-scrollbar-thumb {
+  background: var(--wx-border-strong);
+  border-radius: 99px;
+}
+
+.wx-hour-item {
+  background: var(--wx-surface-2);
+  border: 1px solid var(--wx-border);
+  border-radius: 14px;
+  padding: 12px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.wx-hour-item.is-now {
+  background: var(--wx-soft);
+  border-color: var(--wx-cyan);
+}
+
+.wx-hour-time {
+  font-size: 0.75rem;
+  font-family: var(--wx-mono);
+  color: var(--wx-muted);
+}
+
+.wx-hour-temp {
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.wx-hour-pop {
+  font-size: 0.7rem;
+  color: var(--wx-cyan);
+  font-family: var(--wx-mono);
+}
+
+/* 7-Day Forecast */
+.wx-daily-list {
+  display: grid;
+  gap: 10px;
+}
+
+.wx-day-row {
+  display: grid;
+  grid-template-columns: 110px 36px 1fr 44px minmax(80px, 150px) 44px;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--wx-surface-2);
+  border: 1px solid var(--wx-border);
+}
+
+.wx-day-name {
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.wx-day-desc {
+  font-size: 0.82rem;
+  color: var(--wx-muted);
+}
+
+.wx-day-min,
+.wx-day-max {
+  font-family: var(--wx-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.wx-day-min {
+  color: var(--wx-muted);
+  text-align: right;
+}
+
+.wx-range-track {
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(148, 163, 184, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.wx-range-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--wx-cyan), var(--wx-amber));
+}
+
+.wx-footer {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--wx-muted);
+}
+
+@media (max-width: 960px) {
+  .wx-bento {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .wx-shell {
+    padding: 14px 14px 36px;
+  }
+  .wx-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wx-day-row {
+    grid-template-columns: 82px 30px 1fr 38px 38px;
+  }
+  .wx-range-track {
+    display: none;
+  }
+}

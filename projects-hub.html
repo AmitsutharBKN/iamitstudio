@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects &amp; Games Hub — iamitstudio</title>
+  <meta name="description" content="Complete projects hub for iamitstudio (Amit Suthar) featuring 4 live web apps, 18 live client websites, and upcoming mini-games.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-default-theme="light">
+  <div class="db-shell">
+    <!-- Left Sidebar -->
+    <aside class="db-rail" aria-label="Main navigation">
+      <a class="db-brand" href="home-v2.html" aria-label="iamitstudio home">
+        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0">
+          <defs>
+            <linearGradient id="adSideGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38BDF8"/>
+              <stop offset="52%" stop-color="#6366F1"/>
+              <stop offset="100%" stop-color="#EC4899"/>
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="#0B1120" stroke="url(#adSideGrad)" stroke-width="1.8"/>
+          <path d="M11 28L19.4 11.2C19.8 10.4 20.9 10.4 21.3 11.2L29 28" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14.5 22.6H25.2" stroke="url(#adSideGrad)" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="29" cy="12" r="2.6" fill="#FDBC1D"/>
+        </svg>
+        <span>
+          <span class="db-brand-name">iamit<span style="color:var(--accent-2);font-style:italic">studio</span><span style="color:#FDBC1D">.</span></span>
+          <span class="db-brand-sub">Desktop View</span>
+        </span>
+      </a>
+
+      <span class="db-nav-label">Menu</span>
+      <a class="db-nav-item" href="home-v2.html">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+        Home
+      </a>
+      <a class="db-nav-item" href="index.html#about">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        About
+      </a>
+      <a class="db-nav-item" href="index.html#services">
+        <svg viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
+        Services
+      </a>
+      <a class="db-nav-item is-active" href="projects-hub.html">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        Projects
+        <span class="db-badge db-badge--cyan">22</span>
+      </a>
+      <a class="db-nav-item" href="index.html#testimonials">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Testimonials
+      </a>
+      <a class="db-nav-item" href="index.html#contact">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        Contact
+      </a>
+
+      <div class="db-rail-bottom">
+        <div class="db-profile">
+          <div class="db-avatar" aria-hidden="true">AS</div>
+          <div>
+            <div class="db-profile-name">Amit Suthar</div>
+            <div class="db-profile-role">@iamitstudio &middot; Studio</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="db-main">
+      <header class="db-topbar">
+        <h1 class="db-page-title">Our Projects &amp; Games</h1>
+
+        <div class="db-top-actions">
+          <input type="search" class="hub-search-input" id="hubSearch" placeholder="Search projects..." aria-label="Search projects">
+          <button type="button" class="db-icon-btn" id="dbThemeBtn" aria-label="Toggle Dark and Light mode" title="Dark / Light Mode">
+            <svg id="dbSunIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg id="dbMoonIcon" viewBox="0 0 24 24" hidden><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </button>
+          <a class="db-switch-btn" href="index.html" title="Switch to Classic Website View">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            Classic View
+          </a>
+          <a class="db-share-btn" href="home-v2.html">&larr; Dashboard</a>
+        </div>
+      </header>
+
+      <main class="db-content">
+        <!-- Clean Underline Tabs -->
+        <div class="hub-tabs" role="tablist" aria-label="Project categories">
+          <button type="button" class="hub-tab is-active" data-filter="all">All Projects (22)</button>
+          <button type="button" class="hub-tab" data-filter="webapps">Live Web Apps (04)</button>
+          <button type="button" class="hub-tab" data-filter="sites">Client Sites (18)</button>
+          <button type="button" class="hub-tab" data-filter="games">Games Lab (Soon)</button>
+          <button type="button" class="hub-tab" data-filter="saved">Saved <span id="hubSavedCount">(0)</span></button>
+        </div>
+
+        <!-- 3-Column Card Grid -->
+        <section class="hub-grid" id="hubGrid">
+          <!-- Web App 1 -->
+          <article class="hub-card" data-cat="webapps" data-id="sugar-meter">
+            <div class="hub-thumb db-app-art--teal" style="display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--mono)">
+              <div style="text-align:center">
+                <div style="font-size:12px;color:#5EEAD4">mg/dL &harr; mmol/L</div>
+                <div style="font-size:40px;font-weight:800">100</div>
+              </div>
+              <button type="button" class="hub-bm-btn" aria-label="Save Sugar-Meter">&#9733;</button>
+              <span class="hub-thumb-badge">Live App</span>
+            </div>
+            <div class="hub-body">
+              <h3 class="hub-title">Sugar-Meter Converter</h3>
+              <p class="hub-desc">One-glance blood glucose converter with LCD screen, meal thresholds, and Dark/Light mode.</p>
+              <div class="hub-tags"><span class="hub-tag">HTML5</span><span class="hub-tag">Vanilla JS</span><span class="hub-tag">Healthcare UI</span></div>
+              <div class="hub-foot">
+                <span class="db-app-meta">projects/Sugar-Meter</span>
+                <a class="hub-launch" href="projects/Sugar-Meter/index.html" target="_blank" rel="noopener noreferrer">Open &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Web App 2 -->
+          <article class="hub-card" data-cat="webapps" data-id="amits-toolkit">
+            <div class="hub-thumb db-app-art--violet" style="display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--mono)">
+              <div style="text-align:center">
+                <div style="font-size:28px;font-weight:800">AT</div>
+                <div style="font-size:12px;color:#C4B5FD">8-in-1 Browser Suite</div>
+              </div>
+              <button type="button" class="hub-bm-btn" aria-label="Save Amits Toolkit">&#9733;</button>
+              <span class="hub-thumb-badge">8 Tools</span>
+            </div>
+            <div class="hub-body">
+              <h3 class="hub-title">Amits Toolkit</h3>
+              <p class="hub-desc">Text setup, favicon/.ico generator, image compressor, cropper, font converter &amp; CSS utilities.</p>
+              <div class="hub-tags"><span class="hub-tag">Canvas API</span><span class="hub-tag">JSZip</span><span class="hub-tag">Client-Side</span></div>
+              <div class="hub-foot">
+                <span class="db-app-meta">projects/Toolskit</span>
+                <a class="hub-launch" href="projects/Toolskit/index.html" target="_blank" rel="noopener noreferrer">Open &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Web App 3 -->
+          <article class="hub-card" data-cat="webapps" data-id="weather-studio">
+            <div class="hub-thumb db-app-art--amber" style="display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--mono)">
+              <div style="text-align:center">
+                <div style="font-size:38px;font-weight:800">24&deg;C</div>
+                <div style="font-size:12px;color:#FDE68A">Bikaner &middot; 7-Day Live</div>
+              </div>
+              <button type="button" class="hub-bm-btn" aria-label="Save Weather Studio">&#9733;</button>
+              <span class="hub-thumb-badge">Live API</span>
+            </div>
+            <div class="hub-body">
+              <h3 class="hub-title">Weather Studio</h3>
+              <p class="hub-desc">Real-time Open-Meteo forecast with global city search, geolocation, UV, wind &amp; 14-hour strip.</p>
+              <div class="hub-tags"><span class="hub-tag">Open-Meteo</span><span class="hub-tag">CSS Grid</span><span class="hub-tag">&deg;C / &deg;F</span></div>
+              <div class="hub-foot">
+                <span class="db-app-meta">projects/Weather-App</span>
+                <a class="hub-launch" href="projects/Weather-App/index.html" target="_blank" rel="noopener noreferrer">Open &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Web App 4 -->
+          <article class="hub-card" data-cat="webapps" data-id="word-clock">
+            <div class="hub-thumb" style="background:linear-gradient(135deg,#04070E,#0F172A);display:flex;align-items:center;justify-content:center;color:#38BDF8;font-family:var(--mono);letter-spacing:0.2em;font-weight:700">
+              <div style="text-align:center">
+                <div><span style="color:#fff">IT IS</span> TEN</div>
+                <div>FIFTY TWO PM</div>
+              </div>
+              <button type="button" class="hub-bm-btn" aria-label="Save Word Clock">&#9733;</button>
+              <span class="hub-thumb-badge">Matrix UI</span>
+            </div>
+            <div class="hub-body">
+              <h3 class="hub-title">Word Clock Studio</h3>
+              <p class="hub-desc">One-glance exact-minute 16&times;13 word clock with country/city timezone search &amp; UTC telemetry.</p>
+              <div class="hub-tags"><span class="hub-tag">Intl API</span><span class="hub-tag">CSS Grid</span><span class="hub-tag">One-Glance</span></div>
+              <div class="hub-foot">
+                <span class="db-app-meta">projects/Word-Clock</span>
+                <a class="hub-launch" href="projects/Word-Clock/index.html" target="_blank" rel="noopener noreferrer">Open &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Live Client Websites 01 - 18 -->
+          <article class="hub-card" data-cat="sites" data-id="each-a-cup">
+            <div class="hub-thumb"><img src="images/sites/site-02.jpg" alt="Each-a-Cup" loading="lazy"><button type="button" class="hub-bm-btn" aria-label="Save Each-a-Cup">&#9733;</button><span class="hub-thumb-badge">F&amp;B</span></div>
+            <div class="hub-body"><h3 class="hub-title">Each-a-Cup</h3><p class="hub-desc">Vibrant bubble tea brand website with responsive menus, store showcase, and smooth mobile UI.</p><div class="hub-tags"><span class="hub-tag">HTML5</span><span class="hub-tag">SCSS</span><span class="hub-tag">Bootstrap</span></div><div class="hub-foot"><span class="db-app-meta">Live Site</span><a class="hub-launch" href="https://www.each-a-cup.com/" target="_blank" rel="noopener noreferrer">Visit &nearr;</a></div></div>
+          </article>
+
+          <article class="hub-card" data-cat="sites" data-id="hm-world-group">
+            <div class="hub-thumb"><img src="images/sites/site-04.jpg" alt="HM World Group" loading="lazy"><button type="button" class="hub-bm-btn" aria-label="Save HM World Group">&#9733;</button><span class="hub-thumb-badge">E-Commerce</span></div>
+            <div class="hub-body"><h3 class="hub-title">HM World Group</h3><p class="hub-desc">Conversion-ready retail storefront built with clean modular sections and fast-loading assets.</p><div class="hub-tags"><span class="hub-tag">E-Commerce</span><span class="hub-tag">CSS3</span><span class="hub-tag">Responsive</span></div><div class="hub-foot"><span class="db-app-meta">Live Site</span><a class="hub-launch" href="https://hmworldgroup.com/" target="_blank" rel="noopener noreferrer">Visit &nearr;</a></div></div>
+          </article>
+
+          <article class="hub-card" data-cat="sites" data-id="amity-global">
+            <div class="hub-thumb"><img src="images/sites/site-05.jpg" alt="Amity Global Institute" loading="lazy"><button type="button" class="hub-bm-btn" aria-label="Save Amity Global Institute">&#9733;</button><span class="hub-thumb-badge">Education</span></div>
+            <div class="hub-body"><h3 class="hub-title">Amity Global Institute</h3><p class="hub-desc">Accessible education portal with structured course listings and responsive inquiry flows.</p><div class="hub-tags"><span class="hub-tag">WordPress</span><span class="hub-tag">A11y</span><span class="hub-tag">SCSS</span></div><div class="hub-foot"><span class="db-app-meta">Live Site</span><a class="hub-launch" href="https://www.amitysingapore.sg/" target="_blank" rel="noopener noreferrer">Visit &nearr;</a></div></div>
+          </article>
+
+          <article class="hub-card" data-cat="sites" data-id="gan-hup-lee">
+            <div class="hub-thumb"><img src="images/sites/site-06.jpg" alt="Gan Hup Lee" loading="lazy"><button type="button" class="hub-bm-btn" aria-label="Save Gan Hup Lee">&#9733;</button><span class="hub-thumb-badge">F&amp;B</span></div>
+            <div class="hub-body"><h3 class="hub-title">Gan Hup Lee</h3><p class="hub-desc">Visual-first food brand experience with crisp product grids and smooth scroll interactions.</p><div class="hub-tags"><span class="hub-tag">HTML5</span><span class="hub-tag">JS ES6</span><span class="hub-tag">UI/UX</span></div><div class="hub-foot"><span class="db-app-meta">Live Site</span><a class="hub-launch" href="https://ganhuplee.com/" target="_blank" rel="noopener noreferrer">Visit &nearr;</a></div></div>
+          </article>
+
+          <article class="hub-card" data-cat="sites" data-id="coco-education">
+            <div class="hub-thumb"><img src="images/sites/site-07.jpg" alt="Coco Education" loading="lazy"><button type="button" class="hub-bm-btn" aria-label="Save Coco Education">&#9733;</button><span class="hub-thumb-badge">Education</span></div>
+            <div class="hub-body"><h3 class="hub-title">Coco Education</h3><p class="hub-desc">Multi-page learning portal with clear program navigation and cross-browser QA polish.</p><div class="hub-tags"><span class="hub-tag">Bootstrap</span><span class="hub-tag">SCSS</span><span class="hub-tag">CMS</span></div><div class="hub-foot"><span class="db-app-meta">Live Site</span><a class="hub-launch" href="https://sgcocoedu.com/" target="_blank" rel="noopener noreferrer">Visit &nearr;</a></div></div>
+          </article>
+
+          <article class="hub-card" data-cat="sites" data-id="cake-spade">
+            <div class="hub-thumb"><img src="images/sites/site-08.jpg" alt="Cake Spade" loading="lazy"><button type="button" class="hub-bm-btn" aria-label="Save Cake Spade">&#9733;</button><span class="hub-thumb-badge">F&amp;B</span></div>
+            <div class="hub-body"><h3 class="hub-title">Cake Spade</h3><p class="hub-desc">Editorial bakery &amp; cafe storefront showcasing cakes, seasonal treats, and galleries.</p><div class="hub-tags"><span class="hub-tag">HTML5</span><span class="hub-tag">CSS3</span><span class="hub-tag">SEO</span></div><div class="hub-foot"><span class="db-app-meta">Live Site</span><a class="hub-launch" href="https://cakespade.com/" target="_blank" rel="noopener noreferrer">Visit &nearr;</a></div></div>
+          </article>
+
+          <article class="hub-card" data-cat="sites" data-id="sentosa-golf">
+            <div class="hub-thumb"><img src="images/sites/site-01.jpg" alt="Sentosa Golf Club" loading="lazy"><button type="button" class="hub-bm-btn" aria-label="Save Sentosa Golf Club">&#9733;</button><span class="hub-thumb-badge">Corporate</span></div>
+            <div class="hub-body"><h3 class="hub-title">Sentosa Golf Club</h3><p class="hub-desc">Premium championship golf club website with sleek responsive layouts and smooth transitions.</p><div class="hub-tags"><span class="hub-tag">HTML5</span><span class="hub-tag">SCSS</span><span class="hub-tag">Bootstrap 5</span></div><div class="hub-foot"><span class="db-app-meta">Live Site</span><a class="hub-launch" href="https://sentosagolf.com/" target="_blank" rel="noopener noreferrer">Visit &nearr;</a></div></div>
+          </article>
+
+          <article class="hub-card" data-cat="sites" data-id="chip-aik">
+            <div class="hub-thumb"><img src="images/sites/site-03.jpg" alt="Chip Aik Aluminium" loading="lazy"><button type="button" class="hub-bm-btn" aria-label="Save Chip Aik Aluminium">&#9733;</button><span class="hub-thumb-badge">Corporate</span></div>
+            <div class="hub-body"><h3 class="hub-title">Chip Aik Aluminium</h3><p class="hub-desc">Industrial corporate showcase engineered for speed, clarity, and cross-device reliability.</p><div class="hub-tags"><span class="hub-tag">HTML5</span><span class="hub-tag">SCSS</span><span class="hub-tag">QA</span></div><div class="hub-foot"><span class="db-app-meta">Live Site</span><a class="hub-launch" href="https://www.chipaik.com.sg/" target="_blank" rel="noopener noreferrer">Visit &nearr;</a></div></div>
+          </article>
+
+          <article class="hub-card" data-cat="sites" data-id="enforce">
+            <div class="hub-thumb"><img src="images/sites/site-09.jpg" alt="ENFORCE" loading="lazy"><button type="button" class="hub-bm-btn" aria-label="Save ENFORCE">&#9733;</button><span class="hub-thumb-badge">Corporate</span></div>
+            <div class="hub-body"><h3 class="hub-title">ENFORCE</h3><p class="hub-desc">High-trust corporate site featuring structured services and crisp responsive sections.</p><div class="hub-tags"><span class="hub-tag">WordPress</span><span class="hub-tag">JS</span><span class="hub-tag">Responsive</span></div><div class="hub-foot"><span class="db-app-meta">Live Site</span><a class="hub-launch" href="https://www.enforce.com.sg/" target="_blank" rel="noopener noreferrer">Visit &nearr;</a></div></div>
+          </article>
+
+          <article class="hub-card" data-cat="sites" data-id="masmas-groomers">
+            <div class="hub-thumb"><img src="images/sites/site-10.jpg" alt="MasmasGroomers" loading="lazy"><button type="button" class="hub-bm-btn" aria-label="Save MasmasGroomers">&#9733;</button><span class="hub-thumb-badge">E-Commerce</span></div>
+            <div class="hub-body"><h3 class="hub-title">MasmasGroomers</h3><p class="hub-desc">Grooming products storefront with clean product cards and mobile-first checkout flow.</p><div class="hub-tags"><span class="hub-tag">Shopify</span><span class="hub-tag">CSS3</span><span class="hub-tag">UI/UX</span></div><div class="hub-foot"><span class="db-app-meta">Live Site</span><a class="hub-launch" href="https://masmasgroomers.com/" target="_blank" rel="noopener noreferrer">Visit &nearr;</a></div></div>
+          </article>
+
+          <article class="hub-card" data-cat="sites" data-id="victory-marine">
+            <div class="hub-thumb"><img src="images/sites/site-11.jpg" alt="Victory Marine Safety" loading="lazy"><button type="button" class="hub-bm-btn" aria-label="Save Victory Marine Safety">&#9733;</button><span class="hub-thumb-badge">Corporate</span></div>
+            <div class="hub-body"><h3 class="hub-title">Victory Marine Safety</h3><p class="hub-desc">Marine safety corporate platform with clear equipment catalogs and fast page loads.</p><div class="hub-tags"><span class="hub-tag">HTML5</span><span class="hub-tag">Bootstrap</span><span class="hub-tag">SEO</span></div><div class="hub-foot"><span class="db-app-meta">Live Site</span><a class="hub-launch" href="https://victorymarinesafety.com/" target="_blank" rel="noopener noreferrer">Visit &nearr;</a></div></div>
+          </article>
+
+          <article class="hub-card" data-cat="sites" data-id="hanwha-offshore">
+            <div class="hub-thumb"><img src="images/sites/site-12.jpg" alt="Hanwha Offshore Singapore" loading="lazy"><button type="button" class="hub-bm-btn" aria-label="Save Hanwha Offshore Singapore">&#9733;</button><span class="hub-thumb-badge">Corporate</span></div>
+            <div class="hub-body"><h3 class="hub-title">Hanwha Offshore Singapore</h3><p class="hub-desc">Enterprise offshore engineering site with polished visuals and structured multi-page UI.</p><div class="hub-tags"><span class="hub-tag">HTML5</span><span class="hub-tag">SCSS</span><span class="hub-tag">JS ES6</span></div><div class="hub-foot"><span class="db-app-meta">Live Site</span><a class="hub-launch" href="https://www.hanwhaoffshoresingapore.com/" target="_blank" rel="noopener noreferrer">Visit &nearr;</a></div></div>
+          </article>
+
+          <article class="hub-card" data-cat="sites" data-id="wusa-sports">
+            <div class="hub-thumb"><img src="images/sites/site-13.jpg" alt="WUSA Sports Academy" loading="lazy"><button type="button" class="hub-bm-btn" aria-label="Save WUSA Sports Academy">&#9733;</button><span class="hub-thumb-badge">Education</span></div>
+            <div class="hub-body"><h3 class="hub-title">WUSA Sports Academy</h3><p class="hub-desc">Energetic sports academy platform highlighting training programs and easy registration.</p><div class="hub-tags"><span class="hub-tag">WordPress</span><span class="hub-tag">CSS3</span><span class="hub-tag">Responsive</span></div><div class="hub-foot"><span class="db-app-meta">Live Site</span><a class="hub-launch" href="https://www.wusa.sg/" target="_blank" rel="noopener noreferrer">Visit &nearr;</a></div></div>
+          </article>
+
+          <article class="hub-card" data-cat="sites" data-id="power-partners">
+            <div class="hub-thumb"><img src="images/sites/site-14.jpg" alt="Power Partners (AWI)" loading="lazy"><button type="button" class="hub-bm-btn" aria-label="Save Power Partners">&#9733;</button><span class="hub-thumb-badge">Corporate</span></div>
+            <div class="hub-body"><h3 class="hub-title">Power Partners (AWI)</h3><p class="hub-desc">Energy &amp; industrial partner site with clean typography and modern corporate hierarchy.</p><div class="hub-tags"><span class="hub-tag">Webflow</span><span class="hub-tag">HTML5</span><span class="hub-tag">Speed</span></div><div class="hub-foot"><span class="db-app-meta">Live Site</span><a class="hub-launch" href="https://www.powerpartners-awi.com/" target="_blank" rel="noopener noreferrer">Visit &nearr;</a></div></div>
+          </article>
+
+          <article class="hub-card" data-cat="sites" data-id="singapore-blinds">
+            <div class="hub-thumb"><img src="images/sites/site-15.jpg" alt="Singapore Blinds" loading="lazy"><button type="button" class="hub-bm-btn" aria-label="Save Singapore Blinds">&#9733;</button><span class="hub-thumb-badge">E-Commerce</span></div>
+            <div class="hub-body"><h3 class="hub-title">Singapore Blinds</h3><p class="hub-desc">Interior &amp; blinds showcase built for fast browsing, product discovery, and mobile inquiries.</p><div class="hub-tags"><span class="hub-tag">WordPress</span><span class="hub-tag">SCSS</span><span class="hub-tag">QA</span></div><div class="hub-foot"><span class="db-app-meta">Live Site</span><a class="hub-launch" href="https://singaporeblinds.com.sg/" target="_blank" rel="noopener noreferrer">Visit &nearr;</a></div></div>
+          </article>
+
+          <article class="hub-card" data-cat="sites" data-id="ja-redden">
+            <div class="hub-thumb"><img src="images/sites/site-16.jpg" alt="JA Redden" loading="lazy"><button type="button" class="hub-bm-btn" aria-label="Save JA Redden">&#9733;</button><span class="hub-thumb-badge">Corporate</span></div>
+            <div class="hub-body"><h3 class="hub-title">JA Redden</h3><p class="hub-desc">Refined business website delivering crisp layouts, fast loads, and cross-browser stability.</p><div class="hub-tags"><span class="hub-tag">HTML5</span><span class="hub-tag">Bootstrap</span><span class="hub-tag">JS</span></div><div class="hub-foot"><span class="db-app-meta">Live Site</span><a class="hub-launch" href="https://www.jaredden.com.sg/" target="_blank" rel="noopener noreferrer">Visit &nearr;</a></div></div>
+          </article>
+
+          <article class="hub-card" data-cat="sites" data-id="paris-baguette">
+            <div class="hub-thumb"><img src="images/sites/site-17.jpg" alt="Paris Baguette" loading="lazy"><button type="button" class="hub-bm-btn" aria-label="Save Paris Baguette">&#9733;</button><span class="hub-thumb-badge">F&amp;B</span></div>
+            <div class="hub-body"><h3 class="hub-title">Paris Baguette</h3><p class="hub-desc">Iconic bakery-cafe web experience with warm editorial visuals and responsive menu pages.</p><div class="hub-tags"><span class="hub-tag">HTML5</span><span class="hub-tag">SCSS</span><span class="hub-tag">UI/UX</span></div><div class="hub-foot"><span class="db-app-meta">Live Site</span><a class="hub-launch" href="https://www.parisbaguette.com.sg/" target="_blank" rel="noopener noreferrer">Visit &nearr;</a></div></div>
+          </article>
+
+          <article class="hub-card" data-cat="sites" data-id="hsme">
+            <div class="hub-thumb"><img src="images/sites/site-18.jpg" alt="HSME" loading="lazy"><button type="button" class="hub-bm-btn" aria-label="Save HSME">&#9733;</button><span class="hub-thumb-badge">Corporate</span></div>
+            <div class="hub-body"><h3 class="hub-title">HSME</h3><p class="hub-desc">Corporate engineering site built with clean semantic markup and modern responsive grids.</p><div class="hub-tags"><span class="hub-tag">HTML5</span><span class="hub-tag">CSS3</span><span class="hub-tag">Responsive</span></div><div class="hub-foot"><span class="db-app-meta">Live Site</span><a class="hub-launch" href="https://hsme.com.sg/" target="_blank" rel="noopener noreferrer">Visit &nearr;</a></div></div>
+          </article>
+        </section>
+
+        <p id="hubEmpty" hidden style="text-align:center;color:var(--muted);padding:32px 0;font-weight:600">
+          No projects match this filter yet. Upcoming games are listed below!
+        </p>
+
+        <!-- Featured Upcoming Mini-Games Row -->
+        <section>
+          <div class="db-card-head" style="margin-bottom:12px">
+            <h2 class="db-card-title">Upcoming Games Lab</h2>
+            <span class="db-app-meta">Built inside projects/</span>
+          </div>
+          <div class="hub-games-row">
+            <div class="hub-game-mini">
+              <div>
+                <h4>Memory Card Matrix</h4>
+                <p>Flip, match &amp; beat your best time</p>
+              </div>
+              <span class="hub-tag" style="color:var(--accent)">Soon</span>
+            </div>
+            <div class="hub-game-mini">
+              <div>
+                <h4>Typing Speed Sprint</h4>
+                <p>Real-time WPM, streak &amp; accuracy</p>
+              </div>
+              <span class="hub-tag" style="color:var(--accent-2)">Soon</span>
+            </div>
+            <div class="hub-game-mini">
+              <div>
+                <h4>Tic-Tac-Toe AI</h4>
+                <p>2-player or unbeatable bot mode</p>
+              </div>
+              <span class="hub-tag" style="color:var(--green)">Soon</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="db-toast" id="dbToast" role="status" aria-live="polite"></div>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

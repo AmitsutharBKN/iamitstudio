@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word Clock Studio | Amit Suthar</title>
+  <meta name="description" content="Modern exact-minute typographic Word Clock with country & timezone search and synced Dark/Light mode.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/word-clock.css">
+</head>
+<body>
+  <div class="wc-shell">
+    <header class="wc-topbar">
+      <div class="wc-brand">
+        <div class="wc-logo" aria-hidden="true">WC</div>
+        <div>
+          <h1>Word Clock Studio</h1>
+          <p>Exact-minute typographic time matrix &middot; Amits Design</p>
+        </div>
+      </div>
+
+      <div class="wc-actions">
+        <a class="wc-pill-btn wc-pill-btn--primary" href="../../index.html#projects">&larr; Back to Main Site</a>
+        <button type="button" class="wc-pill-btn" id="wcThemeBtn" aria-label="Toggle Dark and Light mode">
+          <span id="wcThemeLabel">Light Mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="wc-glance-grid">
+      <!-- Centerpiece Exact-Minute Word Matrix -->
+      <section class="wc-clock-frame" aria-label="Word clock display">
+        <div class="wc-matrix" id="wcMatrix" aria-hidden="true"></div>
+      </section>
+
+      <!-- Compact Live Telemetry & Country Search -->
+      <aside class="wc-panel" aria-label="Live readout and country search">
+        <div class="wc-card wc-readout-card">
+          <div class="wc-live-pill">
+            <span class="wc-live-dot" aria-hidden="true"></span>
+            <span id="wcModeLabel">Live &middot; India (IST)</span>
+          </div>
+          <div class="wc-digital" id="wcDigital">--:--:--</div>
+          <div class="wc-phrase" id="wcPhrase">IT IS ...</div>
+          <div class="wc-date" id="wcDate">--</div>
+
+          <div class="wc-data-grid">
+            <div class="wc-data-cell">
+              <span>24-Hour</span>
+              <strong id="wc24h">--:--:--</strong>
+            </div>
+            <div class="wc-data-cell">
+              <span>UTC Offset</span>
+              <strong id="wcUtcOffset">--</strong>
+            </div>
+            <div class="wc-data-cell">
+              <span>Zone ID</span>
+              <strong id="wcZoneId">Asia/Kolkata</strong>
+            </div>
+            <div class="wc-data-cell">
+              <span>Day Phase</span>
+              <strong id="wcDayPhase">--</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="wc-card wc-search-card">
+          <span class="wc-eyebrow">Country &amp; Timezone Search</span>
+          <div class="wc-tz-search">
+            <svg class="wc-tz-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <input
+              type="text"
+              class="wc-tz-input"
+              id="wcTzSearch"
+              placeholder="Search country or city (e.g. India, UAE, Germany)..."
+              autocomplete="off"
+              aria-label="Search country or timezone"
+            >
+            <div class="wc-tz-results" id="wcTzResults" hidden></div>
+          </div>
+          <div class="wc-chips">
+            <button type="button" class="wc-chip is-active" data-tz="Asia/Kolkata">India (IST)</button>
+            <button type="button" class="wc-chip" data-tz="Asia/Dubai">UAE (Dubai)</button>
+            <button type="button" class="wc-chip" data-tz="Europe/London">UK (London)</button>
+            <button type="button" class="wc-chip" data-tz="America/New_York">USA (NY)</button>
+            <button type="button" class="wc-chip" data-tz="Asia/Tokyo">Japan (Tokyo)</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="wc-footer">
+      Built by <strong>Amit Suthar</strong> &middot; Exact-minute typographic word clock
+    </footer>
+  </div>
+
+  <script src="js/word-clock.js"></script>
+</body>
+</html>

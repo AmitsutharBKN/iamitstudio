@@ -1,0 +1,30 @@
+// Modern Studio-Grade Design Tokens — Amit Suthar Portfolio
+$font-display: 'Space Grotesk', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+$font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+// Dark Obsidian + Electric Indigo/Cyan Palette
+$bg-base: #070B14;
+$bg-elevated: #0D1322;
+$bg-card: rgba(17, 24, 39, 0.72);
+$bg-card-solid: #111827;
+
+$ink-primary: #F8FAFC;
+$ink-secondary: #CBD5E1;
+$ink-muted: #94A3B8;
+
+$border-subtle: rgba(148, 163, 184, 0.14);
+$border-bright: rgba(56, 189, 248, 0.38);
+
+$accent-cyan: #38BDF8;
+$accent-indigo: #6366F1;
+$accent-emerald: #10B981;
+$accent-amber: #F59E0B;
+
+$radius-sm: 0.625rem;
+$radius-md: 1rem;
+$radius-lg: 1.5rem;
+$radius-pill: 9999px;
+
+$ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+$shadow-glow: 0 20px 50px -12px rgba(56, 189, 248, 0.18);

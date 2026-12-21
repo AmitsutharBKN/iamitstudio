@@ -1,0 +1,2475 @@
+﻿<!doctype html>
+<html lang="en" data-theme-mode="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>iamitstudio | Amit Suthar — Senior Frontend Developer</title>
+    <meta
+      name="description"
+      content="iamitstudio — Amit Suthar, Senior Frontend Developer with 8+ years of experience crafting pixel-accurate, fast, responsive websites in HTML5, SCSS, Bootstrap, JavaScript, Webflow, WordPress, and Shopify."
+    />
+    <meta property="og:title" content="iamitstudio | Amit Suthar — Senior Frontend Developer" />
+    <meta
+      property="og:description"
+      content="8+ years building high-speed, responsive, cross-browser websites and UI systems."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#080F14" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="favicon.svg" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5.3.3 & Font Awesome 6.5.2 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Compiled SCSS -> CSS -->
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/gsap-fx.css" />
+  </head>
+  <body id="top">
+    <!-- GSAP Animated Preloader Curtain: Coder Boy on Laptop + amitsdesign -->
+    <div class="preloader ldr-pro" id="preloader" aria-hidden="true">
+      <div class="ldr-ambient"></div>
+      <div class="ldr-stage">
+        <svg class="ldr-coder-svg" id="ldrCoderSvg" viewBox="0 0 320 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="ldrScreenGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.42"/>
+              <stop offset="55%" stop-color="#6366F1" stop-opacity="0.14"/>
+              <stop offset="100%" stop-color="#07090F" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="ldrLidGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1E293B"/>
+              <stop offset="100%" stop-color="#0F172A"/>
+            </linearGradient>
+            <linearGradient id="ldrHoodieGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#6366F1"/>
+              <stop offset="100%" stop-color="#3730A3"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Soft pulsing screen glow -->
+          <ellipse id="ldrGlow" cx="178" cy="112" rx="86" ry="52" fill="url(#ldrScreenGlow)"/>
+
+          <!-- Floating Code / UI Bubbles -->
+          <g id="ldrFloat1">
+            <rect x="48" y="38" width="58" height="22" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.75"/>
+            <text x="77" y="53" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">&lt;UI/&gt;</text>
+          </g>
+          <g id="ldrFloat2">
+            <rect x="218" y="30" width="62" height="22" rx="6" fill="#0F172A" stroke="#EC4899" stroke-width="1.2" stroke-opacity="0.75"/>
+            <text x="249" y="45" text-anchor="middle" fill="#F472B6" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">GSAP()</text>
+          </g>
+          <g id="ldrFloat3">
+            <rect x="236" y="72" width="46" height="18" rx="5" fill="#0F172A" stroke="#10B981" stroke-width="1.1" stroke-opacity="0.7"/>
+            <circle cx="246" cy="81" r="2.5" fill="#10B981"/>
+            <text x="264" y="84" text-anchor="middle" fill="#6EE7B7" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">95+</text>
+          </g>
+
+          <!-- Coffee Mug + Rising Steam -->
+          <g transform="translate(56, 138)">
+            <path id="ldrSteam1" d="M8 -2 Q5 -10 9 -18" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.55"/>
+            <path id="ldrSteam2" d="M16 -2 Q19 -11 15 -20" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+            <rect x="2" y="2" width="20" height="22" rx="4" fill="#1E293B" stroke="#475569" stroke-width="1.3"/>
+            <path d="M22 7 h4 a4 4 0 0 1 0 8 h-4" stroke="#475569" stroke-width="1.3" fill="none"/>
+            <rect x="5" y="6" width="14" height="3" rx="1" fill="#38BDF8" opacity="0.65"/>
+          </g>
+
+          <!-- Developer Boy Character -->
+          <g id="ldrBoy">
+            <path d="M98 110 C94 110 92 122 92 162" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+            <path d="M102 162 C104 128 118 112 142 112 C164 112 174 128 176 162 Z" fill="url(#ldrHoodieGrad)"/>
+            <path d="M131 114 Q142 126 153 114" stroke="#C7D2FE" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <line x1="138" y1="122" x2="137" y2="136" stroke="#E0E7FF" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="146" y1="122" x2="147" y2="134" stroke="#E0E7FF" stroke-width="1.5" stroke-linecap="round"/>
+
+            <!-- Head & Headphones (bobs while coding) -->
+            <g id="ldrHead">
+              <rect x="134" y="96" width="16" height="18" rx="6" fill="#E5B493"/>
+              <circle cx="144" cy="80" r="24" fill="#F1C29B"/>
+              <path d="M120 78 C118 54 140 46 156 54 C168 58 170 72 164 80 C158 66 142 64 128 72 Z" fill="#0F172A"/>
+              <rect x="148" y="76" width="15" height="9" rx="3" fill="rgba(56,189,248,0.18)" stroke="#38BDF8" stroke-width="1.4"/>
+              <line x1="148" y1="80" x2="138" y2="79" stroke="#38BDF8" stroke-width="1.2"/>
+              <path d="M124 76 C122 50 158 48 164 70" stroke="#38BDF8" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+              <rect x="122" y="72" width="10" height="16" rx="5" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+              <circle cx="127" cy="80" r="2.4" fill="#EC4899"/>
+              <path d="M152 92 Q157 94 161 91" stroke="#9A5B3E" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            </g>
+
+            <!-- Typing Hands / Arms -->
+            <g id="ldrHandL">
+              <path d="M114 134 C122 146 144 150 162 152" stroke="#4F46E5" stroke-width="11" stroke-linecap="round" fill="none"/>
+              <circle cx="166" cy="152" r="6.2" fill="#F1C29B"/>
+            </g>
+            <g id="ldrHandR">
+              <path d="M134 136 C146 148 162 152 178 153" stroke="#6366F1" stroke-width="11" stroke-linecap="round" fill="none"/>
+              <circle cx="182" cy="153" r="6.2" fill="#F1C29B"/>
+            </g>
+          </g>
+
+          <!-- Laptop -->
+          <g id="ldrLaptop">
+            <path d="M152 156 L224 156 L232 162 L148 162 Z" fill="#475569"/>
+            <rect x="156" y="158" width="62" height="2" rx="1" fill="#38BDF8" opacity="0.75"/>
+            <path d="M198 156 L216 98 L266 98 L248 156 Z" fill="url(#ldrLidGrad)" stroke="#38BDF8" stroke-width="1.4"/>
+            <g transform="translate(232, 127) rotate(-14)">
+              <text x="0" y="4" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800">&lt;/&gt;</text>
+            </g>
+            <polygon id="ldrLightCone" points="204,104 166,118 166,154 198,154" fill="#38BDF8" opacity="0.08"/>
+          </g>
+
+          <!-- Desk Line -->
+          <line x1="28" y1="163" x2="292" y2="163" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+          <line x1="28" y1="163" x2="292" y2="163" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.4" stroke-linecap="round"/>
+
+          <!-- Desk Plant -->
+          <g transform="translate(264, 134)">
+            <rect x="4" y="14" width="16" height="14" rx="3" fill="#1E293B" stroke="#475569" stroke-width="1.2"/>
+            <path d="M12 14 C6 8 4 3 10 2 C12 6 12 10 12 14 Z" fill="#10B981"/>
+            <path d="M12 14 C18 8 21 4 15 2 C12 6 12 10 12 14 Z" fill="#34D399"/>
+          </g>
+        </svg>
+
+        <!-- Wordmark: amitsdesign -->
+        <div class="ldr-brand" id="ldrBrand" aria-label="iamitstudio">
+          <span>i</span><span>a</span><span>m</span><span>i</span><span>t</span><span class="ldr-accent">s</span><span class="ldr-accent">t</span><span class="ldr-accent">u</span><span class="ldr-accent">d</span><span class="ldr-accent">i</span><span class="ldr-accent">o</span>
+        </div>
+
+        <!-- Status & Live Progress -->
+        <div class="ldr-meta">
+          <span class="ldr-status" id="ldrStatus">Booting workspace...</span>
+          <span class="ldr-pct" id="ldrPct">0%</span>
+        </div>
+        <div class="ldr-track">
+          <span class="ldr-fill" id="ldrFill"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Global Interactive Canvas: Aurora + Geometric Constellation + Click Ripples -->
+    <div class="gs-bg-stage" aria-hidden="true">
+      <canvas class="gs-fx-canvas" id="gsFxCanvas"></canvas>
+    </div>
+
+    <!-- Custom Interactive Cursor -->
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Header -->
+    <header class="fixed-top">
+      <nav class="navbar navbar-expand-lg site-nav" id="mainNav" aria-label="Primary navigation">
+        <div class="container">
+          <a class="navbar-brand ad-logo" href="#top" aria-label="iamitstudio home">
+            <svg class="ad-logo-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="adNavGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8"/>
+                  <stop offset="52%" stop-color="#6366F1"/>
+                  <stop offset="100%" stop-color="#EC4899"/>
+                </linearGradient>
+              </defs>
+              <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="#0B1120" stroke="url(#adNavGrad)" stroke-width="1.8"/>
+              <path d="M11 28L19.4 11.2C19.8 10.4 20.9 10.4 21.3 11.2L29 28" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14.5 22.6H25.2" stroke="url(#adNavGrad)" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="29" cy="12" r="2.6" fill="#FDBC1D"/>
+            </svg>
+            <span class="ad-logo-text">
+              <span class="ad-logo-main">iamit</span><span class="ad-logo-italic">studio</span><span class="ad-logo-dot">.</span>
+            </span>
+          </a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto gap-lg-1 my-3 my-lg-0">
+              <li class="nav-item"><a class="nav-link active" href="#hero">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+              <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+              <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+              <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+              <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <button
+                type="button"
+                class="mode-toggle-btn"
+                id="themeModeBtn"
+                aria-label="Toggle Dark and Light mode"
+                title="Switch Dark / Light mode"
+              >
+                <i class="fa-solid fa-sun" id="themeModeIcon" aria-hidden="true"></i>
+              </button>
+              <a class="btn-glow btn-glow-primary py-2 px-3 ms-lg-1" href="#contact" data-magnetic>
+                Let&rsquo;s Talk <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero Section -->
+      <section class="hero-section" id="hero">
+        <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="hero-spotlight" aria-hidden="true"></div>
+
+        <div class="container position-relative">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+              <div class="status-pill status-pill--live reveal" data-delay="0">
+                <span class="dot" aria-hidden="true"></span>
+                <span>Frontend Studio &middot; @iamitstudio</span>
+                <span class="pill-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+
+              <h1 class="hero-title reveal" data-delay="80">
+                Crafting Bold, <span class="gradient-text">High-Speed</span> Web Experiences.
+              </h1>
+
+              <p class="hero-kicker reveal" data-delay="140">
+                Specialized in
+                <span
+                  class="typed-word"
+                  id="typedWord"
+                  data-words="Custom Frontend UI|Webflow & WordPress|Shopify Storefronts|AI-Assisted Builds|3D Dev Tutorials"
+                >Custom Frontend UI</span>
+              </p>
+
+              <p class="hero-lead reveal" data-delay="200">
+                <strong>iamitstudio</strong> combines 8+ years of pixel-accurate frontend craft with modern AI workflows &mdash;
+                launching fast, conversion-ready sites for global brands while sharing practical coding &amp; AI tips on <strong>Instagram</strong>.
+              </p>
+
+              <div class="d-flex flex-wrap gap-3 reveal" data-delay="260">
+                <a class="btn-glow btn-glow-primary" href="#projects" data-magnetic>
+                  Explore Projects <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+                </a>
+                <a
+                  class="btn-glow btn-glow-ghost"
+                  href="https://www.instagram.com/iamitstudio/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="iamitstudio on Instagram"
+                  data-magnetic
+                >
+                  <i class="fa-brands fa-instagram" aria-hidden="true"></i> @iamitstudio
+                </a>
+                <a
+                  class="btn-glow btn-glow-ghost"
+                  href="https://www.linkedin.com/in/iamitsuthar"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Amit Suthar on LinkedIn"
+                  data-magnetic
+                >
+                  <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="col-lg-5 reveal" data-delay="180">
+              <div class="tilt-stage">
+                <div class="orbit-sticker" aria-hidden="true">
+                  <svg viewBox="0 0 150 150">
+                    <defs>
+                      <path id="orbPath" d="M75,75 m-54,0 a54,54 0 1,1 108,0 a54,54 0 1,1 -108,0" />
+                    </defs>
+                    <text>
+                      <textPath href="#orbPath" textLength="332" lengthAdjust="spacing">
+                        SENIOR UI &bull; 8+ YEARS &bull; WEBFLOW &bull; WP &bull;
+                      </textPath>
+                    </text>
+                  </svg>
+                  <i class="fa-solid fa-code"></i>
+                </div>
+
+                <!-- Standalone Floating 3D Developer Avatar (no card chrome) -->
+                <div class="hero-avatar-solo" id="heroTiltCard">
+                  <img
+                    src="images/amit-avatar.png"
+                    alt="Amit Suthar — 3D Developer Avatar"
+                    class="hero-avatar-solo-img"
+                    loading="eager"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dual-Copy Infinite Tech Marquee -->
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track">
+          <span><i class="fa-brands fa-html5"></i> HTML5</span>
+          <span><i class="fa-brands fa-sass"></i> CSS3 / SCSS</span>
+          <span><i class="fa-brands fa-bootstrap"></i> Bootstrap 5</span>
+          <span><i class="fa-brands fa-js"></i> JavaScript ES6</span>
+          <span><i class="fa-brands fa-figma"></i> Figma to Code</span>
+          <span><i class="fa-brands fa-wordpress"></i> WordPress &amp; Elementor</span>
+          <span><i class="fa-solid fa-bolt"></i> Webflow</span>
+          <span><i class="fa-brands fa-shopify"></i> Shopify</span>
+          <span><i class="fa-solid fa-gauge-high"></i> PageSpeed QA</span>
+          <span><i class="fa-solid fa-wand-magic-sparkles"></i> AI Workflows</span>
+          <span><i class="fa-brands fa-html5"></i> HTML5</span>
+          <span><i class="fa-brands fa-sass"></i> CSS3 / SCSS</span>
+          <span><i class="fa-brands fa-bootstrap"></i> Bootstrap 5</span>
+          <span><i class="fa-brands fa-js"></i> JavaScript ES6</span>
+          <span><i class="fa-brands fa-figma"></i> Figma to Code</span>
+          <span><i class="fa-brands fa-wordpress"></i> WordPress &amp; Elementor</span>
+          <span><i class="fa-solid fa-bolt"></i> Webflow</span>
+          <span><i class="fa-brands fa-shopify"></i> Shopify</span>
+          <span><i class="fa-solid fa-gauge-high"></i> PageSpeed QA</span>
+          <span><i class="fa-solid fa-wand-magic-sparkles"></i> AI Workflows</span>
+        </div>
+      </div>
+
+      <!-- About / Studio Editorial Bento Section -->
+      <section class="section-pad ab-section" id="about">
+        <div class="container">
+          <!-- Aligned 2-Column Editorial Header -->
+          <div class="ows-shead mb-5 reveal">
+            <div class="ows-shead-left">
+              <span class="ows-eyebrow" data-scramble>01 / About iamitstudio</span>
+              <h2 class="ows-title">Design Precision Meets<br><span class="gradient-text">Production Code</span></h2>
+            </div>
+            <p class="ows-desc">
+              A digital frontend studio &amp; creator lab building fast, accessible websites — and sharing practical coding &amp; AI workflows with the dev community.
+            </p>
+          </div>
+
+          <!-- Row 1: Balanced 3-Metric Hairline Strip -->
+          <div class="ab-metrics-strip ab-anim mb-4">
+            <div class="ab-metric">
+              <strong data-count="9" data-suffix="+">9+</strong>
+              <span class="ab-metric-label">Years Experience</span>
+              <small>Frontend engineering &amp; UI QA</small>
+            </div>
+            <div class="ab-metric">
+              <strong data-count="50" data-suffix="+">50+</strong>
+              <span class="ab-metric-label">Projects Delivered</span>
+              <small>Websites, stores &amp; web apps</small>
+            </div>
+            <div class="ab-metric">
+              <strong data-count="20" data-suffix="+">20+</strong>
+              <span class="ab-metric-label">Trusted Clients</span>
+              <small>Agencies, startups &amp; brands</small>
+            </div>
+          </div>
+
+          <!-- Row 2: Balanced Equal-Height 7/5 Split -->
+          <div class="row g-4 align-items-stretch">
+            <div class="col-lg-7">
+              <div class="glass-card ab-panel ab-anim h-100 d-flex flex-column">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                  <span class="tech-chip"><i class="fa-solid fa-layer-group"></i> About the Studio</span>
+                  <span class="small font-monospace text-secondary">Bikaner, India &middot; Global Delivery</span>
+                </div>
+                <h3 class="h4 mb-3">Building Fast Digital Products &amp; Modern Web Experiences</h3>
+                <p class="text-secondary mb-3">
+                  <strong>iamitstudio</strong> is a specialized frontend &amp; web studio founded by Amit Suthar.
+                  Since 2017, our studio has partnered with agencies, startups, and global brands to deliver pixel-accurate websites,
+                  e-commerce storefronts, and client-side tools like <strong>Amits Toolkit</strong> — alongside 3D animated
+                  coding tutorials and AI developer tips on <a href="https://www.instagram.com/iamitstudio/" target="_blank" rel="noopener noreferrer" class="text-info text-decoration-none fw-semibold">@iamitstudio</a>.
+                </p>
+
+                <!-- 3 Scannable Pillar Highlights -->
+                <div class="ab-pillars mb-4">
+                  <div class="ab-pillar">
+                    <i class="fa-solid fa-crosshairs" aria-hidden="true"></i>
+                    <div>
+                      <strong>Pixel-Accurate UI</strong>
+                      <span>Figma &amp; XD to responsive code</span>
+                    </div>
+                  </div>
+                  <div class="ab-pillar">
+                    <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
+                    <div>
+                      <strong>Speed &amp; W3C QA</strong>
+                      <span>PageSpeed 95+ &amp; device testing</span>
+                    </div>
+                  </div>
+                  <div class="ab-pillar">
+                    <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                    <div>
+                      <strong>AI Workflows</strong>
+                      <span>React UI &amp; rapid prototyping</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Industry-Accurate Categorized Tech Stack (15) -->
+                <div class="mt-auto pt-3 border-top" style="border-color: var(--border-subtle) !important;">
+                  <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                    <div class="small font-monospace text-uppercase" style="color: var(--ink-primary); letter-spacing: 0.08em;">
+                      <i class="fa-solid fa-microchip text-info me-1" aria-hidden="true"></i> Core Technologies
+                    </div>
+                    <span class="ab-stack-badge font-monospace">17 Skills &middot; 4 Tracks</span>
+                  </div>
+
+                  <div class="ab-tech-groups">
+                    <div class="ab-tech-group ab-tech-group--full">
+                      <span class="ab-tech-group-label font-monospace">Frontend Development</span>
+                      <div class="d-flex flex-wrap gap-2">
+                        <span class="ab-tech-tag"><i class="fa-brands fa-html5" aria-hidden="true"></i> HTML/CSS</span>
+                        <span class="ab-tech-tag"><i class="fa-brands fa-js" aria-hidden="true"></i> JavaScript</span>
+                        <span class="ab-tech-tag"><i class="fa-solid fa-code" aria-hidden="true"></i> jQuery</span>
+                        <span class="ab-tech-tag"><i class="fa-brands fa-bootstrap" aria-hidden="true"></i> Bootstrap</span>
+                        <span class="ab-tech-tag"><i class="fa-solid fa-wind" aria-hidden="true"></i> Tailwind CSS</span>
+                        <span class="ab-tech-tag"><i class="fa-brands fa-react" aria-hidden="true"></i> React JS</span>
+                      </div>
+                    </div>
+
+                    <div class="ab-tech-subgrid">
+                      <div class="ab-tech-group">
+                        <span class="ab-tech-group-label font-monospace">UI/UX Design</span>
+                        <div class="d-flex flex-wrap gap-2">
+                          <span class="ab-tech-tag"><i class="fa-brands fa-figma" aria-hidden="true"></i> Figma</span>
+                          <span class="ab-tech-tag"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i> Adobe XD</span>
+                          <span class="ab-tech-tag"><i class="fa-solid fa-image" aria-hidden="true"></i> Photoshop</span>
+                        </div>
+                      </div>
+
+                      <div class="ab-tech-group">
+                        <span class="ab-tech-group-label font-monospace">CMS, Store &amp; SEO</span>
+                        <div class="d-flex flex-wrap gap-2">
+                          <span class="ab-tech-tag"><i class="fa-brands fa-shopify" aria-hidden="true"></i> Shopify</span>
+                          <span class="ab-tech-tag"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Webflow</span>
+                          <span class="ab-tech-tag"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i> SEO</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ab-tech-group ab-tech-group--full">
+                      <span class="ab-tech-group-label font-monospace">Backend, APIs, AI &amp; Git</span>
+                      <div class="d-flex flex-wrap gap-2">
+                        <span class="ab-tech-tag"><i class="fa-brands fa-node-js" aria-hidden="true"></i> Node.js</span>
+                        <span class="ab-tech-tag"><i class="fa-brands fa-python" aria-hidden="true"></i> Python</span>
+                        <span class="ab-tech-tag ab-tech-tag--cyan"><i class="fa-solid fa-plug-circle-bolt" aria-hidden="true"></i> API Integration</span>
+                        <span class="ab-tech-tag ab-tech-tag--amber"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> AI Workflows</span>
+                        <span class="ab-tech-tag"><i class="fa-brands fa-github" aria-hidden="true"></i> Git/GitHub</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="glass-card ab-panel ab-anim h-100 d-flex flex-column">
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-4">
+                  <h3 class="h5 mb-0">Studio Milestones &amp; Credentials</h3>
+                  <span class="small font-monospace text-info">2017 &ndash; 2026</span>
+                </div>
+
+                <div class="ab-timeline mb-4">
+                  <div class="ab-tl-item">
+                    <span class="ab-tl-dot" aria-hidden="true"></span>
+                    <div class="ab-tl-year font-monospace">2024 &ndash; Present</div>
+                    <h4>iamitstudio &middot; Studio &amp; AI Creator Lab</h4>
+                    <p>Delivering interactive React/GSAP websites, zero-upload browser tools (Amits Toolkit), and short-form JS/CSS &amp; AI workflow Reels on @iamitstudio.</p>
+                  </div>
+                  <div class="ab-tl-item">
+                    <span class="ab-tl-dot" aria-hidden="true"></span>
+                    <div class="ab-tl-year font-monospace">2017 &ndash; Present</div>
+                    <h4>Frontend Foundation &amp; UI Craft</h4>
+                    <p>Core HTML5, CSS3/SCSS, Bootstrap &amp; JavaScript engineering &mdash; turning Figma &amp; Adobe XD artboards into responsive sites.</p>
+                  </div>
+                  <div class="ab-tl-item ab-tl-item--last">
+                    <span class="ab-tl-dot ab-tl-dot--amber" aria-hidden="true"></span>
+                    <div class="ab-tl-year font-monospace">Verified Certifications</div>
+                    <ul class="ab-cert-list">
+                      <li><span>Claude 101</span><small>Anthropic</small></li>
+                      <li><span>Webflow 101</span><small>Webflow University</small></li>
+                      <li><span>React JS UI</span><small>Great Learning</small></li>
+                      <li><span>Web Development</span><small>Websole</small></li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Bottom Balanced Creator & Verified Links Box -->
+                <div class="ab-creator-box mt-auto">
+                  <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                    <span class="small font-monospace text-uppercase" style="color: var(--ink-primary); letter-spacing: 0.06em;">
+                      <i class="fa-brands fa-instagram text-warning me-1" aria-hidden="true"></i> @iamitstudio Channel
+                    </span>
+                    <span class="ab-stack-badge font-monospace">3D Reels &middot; AI Tips</span>
+                  </div>
+                  <p class="small text-secondary mb-3">
+                    Quick 3D animated tutorials covering JavaScript quirks, CSS tricks, GitHub Copilot, ChatGPT &amp; Gemini dev workflows.
+                  </p>
+                  <div class="d-flex flex-wrap gap-2">
+                    <a class="ab-tech-tag ab-tech-tag--amber text-decoration-none" href="https://www.instagram.com/iamitstudio/" target="_blank" rel="noopener noreferrer">
+                      <i class="fa-brands fa-instagram" aria-hidden="true"></i> Follow @iamitstudio
+                    </a>
+                    <a class="ab-tech-tag ab-tech-tag--cyan text-decoration-none" href="https://www.linkedin.com/in/iamitsuthar/" target="_blank" rel="noopener noreferrer">
+                      <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn
+                    </a>
+                    <a class="ab-tech-tag text-decoration-none" href="https://amitsutharbkn.github.io/iamitech/" target="_blank" rel="noopener noreferrer">
+                      <i class="fa-solid fa-globe" aria-hidden="true"></i> Live Archive
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section (One Worth Service-style Alternating Checkerboard Grid — All 8 Services) -->
+      <section class="section-pad border-top border-bottom ows-proc" id="services" aria-label="Services and capabilities">
+        <div class="container">
+          <div class="ows-shead reveal">
+            <div class="ows-shead-left">
+              <span class="ows-eyebrow" data-scramble>02 / Our Services</span>
+              <h2 class="ows-title">What We<br><span class="gradient-text">Build For You</span></h2>
+            </div>
+            <p class="ows-desc">
+              End-to-end web design, development, e-commerce, and API-ready frontend solutions — engineered by iamitstudio to launch fast and convert.
+            </p>
+          </div>
+
+          <div class="ows-steps" id="owsSteps">
+            <!-- /01 Website Design: Text (Col 1, Row 1) + Diagram (Col 1, Row 2) -->
+            <article class="ows-st ows-st--txt" style="--mc:1;--mr:1;--d:0s">
+              <div class="ows-st__top">
+                <span class="ows-idx">/01</span>
+                <svg class="ows-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path pathLength="1" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25Z"/>
+                  <path pathLength="1" d="M14.06 6.19l3.75 3.75"/>
+                  <path pathLength="1" d="M18 14v7M14 18h7"/>
+                </svg>
+              </div>
+              <div class="ows-st__body">
+                <h3 class="ows-st__t">UI/UX &amp; Web Design</h3>
+                <p class="ows-st__line">Modern layouts, design systems, and clickable Figma wireframes ready for smooth dev handoff.</p>
+                <span class="ows-chip">Figma &amp; Adobe XD</span>
+              </div>
+            </article>
+
+            <div class="ows-st ows-st--img" style="--mc:1;--mr:2;--d:0.06s" aria-hidden="true">
+              <svg class="ows-pd" viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+                <rect pathLength="1" x="28" y="34" width="184" height="114" rx="4"/>
+                <line pathLength="1" class="l2" x1="28" y1="54" x2="212" y2="54"/>
+                <circle class="l2" cx="42" cy="44" r="2.2"/>
+                <circle class="l2" cx="51" cy="44" r="2.2"/>
+                <circle class="l2" cx="60" cy="44" r="2.2"/>
+                <rect pathLength="1" class="l2" x="44" y="66" width="84" height="44" rx="2"/>
+                <line pathLength="1" class="l3" x1="140" y1="70" x2="196" y2="70"/>
+                <line pathLength="1" class="l3" x1="140" y1="82" x2="188" y2="82"/>
+                <line pathLength="1" class="l3" x1="140" y1="94" x2="180" y2="94"/>
+                <rect pathLength="1" class="l3" x="44" y="120" width="46" height="16" rx="2"/>
+                <rect pathLength="1" class="l3" x="97" y="120" width="46" height="16" rx="2"/>
+                <rect pathLength="1" class="l3" x="150" y="120" width="46" height="16" rx="2"/>
+                <!-- Dimension lines -->
+                <line pathLength="1" class="acc" x1="28" y1="22" x2="212" y2="22"/>
+                <line pathLength="1" class="acc" x1="28" y1="18" x2="28" y2="26"/>
+                <line pathLength="1" class="acc" x1="212" y1="18" x2="212" y2="26"/>
+                <text class="ows-svg-t acc-fill" x="120" y="16" text-anchor="middle">1440 × 900</text>
+                <!-- Amber selection frame -->
+                <rect pathLength="1" class="acc" x="41" y="63" width="90" height="50" rx="2" stroke-dasharray="4 3"/>
+              </svg>
+              <span class="ows-st__cap">UI wireframe</span>
+            </div>
+
+            <!-- /02 Webflow: Diagram (Col 2, Row 1) + Text (Col 2, Row 2) -->
+            <div class="ows-st ows-st--img" style="--mc:2;--mr:1;--d:0.08s" aria-hidden="true">
+              <svg class="ows-pd" viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+                <!-- CMS Database Stack -->
+                <rect pathLength="1" x="34" y="34" width="112" height="28" rx="3"/>
+                <line pathLength="1" class="l2" x1="46" y1="48" x2="108" y2="48"/>
+                <rect pathLength="1" x="34" y="72" width="112" height="28" rx="3"/>
+                <line pathLength="1" class="l2" x1="46" y1="86" x2="96" y2="86"/>
+                <rect pathLength="1" x="34" y="110" width="112" height="28" rx="3"/>
+                <line pathLength="1" class="l2" x1="46" y1="124" x2="116" y2="124"/>
+                <!-- Breakpoint connectors -->
+                <path pathLength="1" class="l2" d="M146 48 H172 V86 H146"/>
+                <line pathLength="1" class="l2" x1="172" y1="86" x2="196" y2="86"/>
+                <rect pathLength="1" class="acc" x="158" y="30" width="54" height="24" rx="2" transform="rotate(-8 185 42)"/>
+                <text class="ows-svg-t acc-fill ows-svg-stamp" x="185" y="45" text-anchor="middle" transform="rotate(-8 185 42)">CMS</text>
+                <!-- Responsive pills -->
+                <text class="ows-svg-t" x="186" y="112" text-anchor="middle">D · T · M</text>
+                <line pathLength="1" class="l3" x1="164" y1="120" x2="208" y2="120"/>
+              </svg>
+              <span class="ows-st__cap">No-code &amp; CMS</span>
+            </div>
+
+            <article class="ows-st ows-st--txt" style="--mc:2;--mr:2;--d:0.12s">
+              <div class="ows-st__top">
+                <span class="ows-idx">/02</span>
+                <svg class="ows-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path pathLength="1" d="M13 2L4 14h7l-1 8 9-12h-7l1-8Z"/>
+                </svg>
+              </div>
+              <div class="ows-st__body">
+                <h3 class="ows-st__t">Webflow Development</h3>
+                <p class="ows-st__line">Custom Webflow builds with CMS collections, smooth interactions, and pixel-accurate breakpoints.</p>
+                <span class="ows-chip">Webflow CMS</span>
+              </div>
+            </article>
+
+            <!-- /03 WordPress: Text (Col 3, Row 1) + Diagram (Col 3, Row 2) -->
+            <article class="ows-st ows-st--txt" style="--mc:3;--mr:1;--d:0.14s">
+              <div class="ows-st__top">
+                <span class="ows-idx">/03</span>
+                <svg class="ows-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect pathLength="1" x="3" y="3" width="7" height="7" rx="1"/>
+                  <rect pathLength="1" x="14" y="3" width="7" height="7" rx="1"/>
+                  <rect pathLength="1" x="3" y="14" width="7" height="7" rx="1"/>
+                  <rect pathLength="1" x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+              </div>
+              <div class="ows-st__body">
+                <h3 class="ows-st__t">WordPress Solutions</h3>
+                <p class="ows-st__line">Custom themes, clean Elementor Pro builds, plugins, and easy editing for your team.</p>
+                <span class="ows-chip">Custom Themes</span>
+              </div>
+            </article>
+
+            <div class="ows-st ows-st--img" style="--mc:3;--mr:2;--d:0.18s" aria-hidden="true">
+              <svg class="ows-pd" viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+                <rect pathLength="1" x="36" y="30" width="168" height="22" rx="2"/>
+                <text class="ows-svg-t" x="52" y="44">Header</text>
+                <rect pathLength="1" class="l2" x="36" y="60" width="108" height="54" rx="2"/>
+                <text class="ows-svg-t" x="52" y="90">Blocks</text>
+                <rect pathLength="1" class="l2" x="152" y="60" width="52" height="54" rx="2"/>
+                <line pathLength="1" class="l3" x1="162" y1="76" x2="194" y2="76"/>
+                <line pathLength="1" class="l3" x1="162" y1="88" x2="188" y2="88"/>
+                <line pathLength="1" class="l3" x1="162" y1="100" x2="192" y2="100"/>
+                <rect pathLength="1" x="36" y="122" width="168" height="22" rx="2"/>
+                <text class="ows-svg-t" x="52" y="136">Footer</text>
+                <!-- Approval seal -->
+                <circle pathLength="1" class="acc" cx="196" cy="40" r="14"/>
+                <path pathLength="1" class="acc" d="M190 40l4 4 8-8"/>
+              </svg>
+              <span class="ows-st__cap">Theme architecture</span>
+            </div>
+
+            <!-- /04 HTML / CSS / JS: Diagram (Col 4, Row 1) + Text (Col 4, Row 2) -->
+            <div class="ows-st ows-st--img" style="--mc:4;--mr:1;--d:0.20s" aria-hidden="true">
+              <svg class="ows-pd" viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+                <path pathLength="1" d="M62 56L34 86l28 30"/>
+                <path pathLength="1" d="M178 56l28 30-28 30"/>
+                <line pathLength="1" class="acc" x1="130" y1="46" x2="110" y2="126"/>
+                <line pathLength="1" class="l2" x1="76" y1="68" x2="112" y2="68"/>
+                <line pathLength="1" class="l3" x1="76" y1="86" x2="106" y2="86"/>
+                <line pathLength="1" class="l2" x1="132" y1="86" x2="164" y2="86"/>
+                <line pathLength="1" class="l3" x1="128" y1="104" x2="164" y2="104"/>
+                <text class="ows-svg-t" x="62" y="142">HTML</text>
+                <text class="ows-svg-t" x="110" y="142">CSS</text>
+                <text class="ows-svg-t acc-fill" x="156" y="142">ES6</text>
+              </svg>
+              <span class="ows-st__cap">Clean frontend code</span>
+            </div>
+
+            <article class="ows-st ows-st--txt" style="--mc:4;--mr:2;--d:0.24s">
+              <div class="ows-st__top">
+                <span class="ows-idx">/04</span>
+                <svg class="ows-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path pathLength="1" d="M8 9l-5 3 5 3"/>
+                  <path pathLength="1" d="M16 9l5 3-5 3"/>
+                  <path pathLength="1" d="M14 5l-4 14"/>
+                </svg>
+              </div>
+              <div class="ows-st__body">
+                <h3 class="ows-st__t">Frontend Engineering</h3>
+                <p class="ows-st__line">Hand-coded, fast interfaces built with HTML/CSS, Bootstrap, Tailwind CSS, and React JS.</p>
+                <span class="ows-chip">W3C Validated</span>
+              </div>
+            </article>
+
+            <!-- /05 Landing Pages: Text (Col 1, Row 3) + Diagram (Col 1, Row 4) -->
+            <article class="ows-st ows-st--txt" style="--mc:1;--mr:3;--d:0.04s">
+              <div class="ows-st__top">
+                <span class="ows-idx">/05</span>
+                <svg class="ows-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle pathLength="1" cx="12" cy="12" r="9"/>
+                  <circle pathLength="1" cx="12" cy="12" r="5"/>
+                  <circle pathLength="1" cx="12" cy="12" r="1.5"/>
+                </svg>
+              </div>
+              <div class="ows-st__body">
+                <h3 class="ows-st__t">Landing Pages</h3>
+                <p class="ows-st__line">High-converting campaign and product pages engineered for speed, clarity, and lead capture.</p>
+                <span class="ows-chip">Conversion UI</span>
+              </div>
+            </article>
+
+            <div class="ows-st ows-st--img" style="--mc:1;--mr:4;--d:0.08s" aria-hidden="true">
+              <svg class="ows-pd" viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Funnel -->
+                <path pathLength="1" d="M44 36 H196 L146 94 V126 L94 126 V94 Z"/>
+                <line pathLength="1" class="l2" x1="68" y1="62" x2="172" y2="62"/>
+                <line pathLength="1" class="l3" x1="88" y1="84" x2="152" y2="84"/>
+                <!-- Incoming arrows -->
+                <path pathLength="1" class="l2" d="M84 18v12M120 18v12M156 18v12"/>
+                <!-- Amber CTA target -->
+                <rect pathLength="1" class="acc" x="88" y="136" width="64" height="22" rx="11"/>
+                <text class="ows-svg-t acc-fill ows-svg-stamp" x="120" y="150" text-anchor="middle">CTA</text>
+              </svg>
+              <span class="ows-st__cap">Conversion focused</span>
+            </div>
+
+            <!-- /06 Shopify Themes: Diagram (Col 2, Row 3) + Text (Col 2, Row 4) -->
+            <div class="ows-st ows-st--img" style="--mc:2;--mr:3;--d:0.10s" aria-hidden="true">
+              <svg class="ows-pd" viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Product Grid -->
+                <rect pathLength="1" x="30" y="34" width="52" height="58" rx="3"/>
+                <rect pathLength="1" class="l2" x="90" y="34" width="52" height="58" rx="3"/>
+                <line pathLength="1" class="l3" x1="30" y1="104" x2="76" y2="104"/>
+                <line pathLength="1" class="l3" x1="90" y1="104" x2="132" y2="104"/>
+                <!-- Cart Drawer -->
+                <rect pathLength="1" x="154" y="28" width="58" height="114" rx="3"/>
+                <line pathLength="1" class="l2" x1="164" y1="48" x2="202" y2="48"/>
+                <line pathLength="1" class="l3" x1="164" y1="62" x2="196" y2="62"/>
+                <line pathLength="1" class="l3" x1="164" y1="76" x2="200" y2="76"/>
+                <line pathLength="1" class="l2" x1="164" y1="106" x2="202" y2="106"/>
+                <rect pathLength="1" class="acc" x="163" y="114" width="40" height="18" rx="2"/>
+                <text class="ows-svg-t acc-fill ows-svg-stamp" x="183" y="126" text-anchor="middle">PAY</text>
+              </svg>
+              <span class="ows-st__cap">Storefront &amp; cart</span>
+            </div>
+
+            <article class="ows-st ows-st--txt" style="--mc:2;--mr:4;--d:0.14s">
+              <div class="ows-st__top">
+                <span class="ows-idx">/06</span>
+                <svg class="ows-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path pathLength="1" d="M6 7h12l1 13H5L6 7Z"/>
+                  <path pathLength="1" d="M9 7a3 3 0 0 1 6 0"/>
+                </svg>
+              </div>
+              <div class="ows-st__body">
+                <h3 class="ows-st__t">Shopify Storefronts</h3>
+                <p class="ows-st__line">Custom e-commerce stores, product sections, and mobile-first checkout UI built to sell.</p>
+                <span class="ows-chip">Shopify Engine</span>
+              </div>
+            </article>
+
+            <!-- /07 Speed & QA: Text (Col 3, Row 3) + Diagram (Col 3, Row 4) -->
+            <article class="ows-st ows-st--txt" style="--mc:3;--mr:3;--d:0.16s">
+              <div class="ows-st__top">
+                <span class="ows-idx">/07</span>
+                <svg class="ows-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path pathLength="1" d="M4 17a8 8 0 1 1 16 0"/>
+                  <path pathLength="1" d="M12 13l4-4"/>
+                  <circle pathLength="1" cx="12" cy="14" r="1.5"/>
+                </svg>
+              </div>
+              <div class="ows-st__body">
+                <h3 class="ows-st__t">Speed, SEO &amp; QA</h3>
+                <p class="ows-st__line">Core Web Vitals tuning, technical SEO setup, link audits, and cross-browser device testing.</p>
+                <span class="ows-chip">PageSpeed 95+</span>
+              </div>
+            </article>
+
+            <div class="ows-st ows-st--img" style="--mc:3;--mr:4;--d:0.20s" aria-hidden="true">
+              <svg class="ows-pd" viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+                <circle pathLength="1" class="l3" cx="120" cy="86" r="46" stroke-width="5"/>
+                <path pathLength="1" class="acc" d="M120 40 A46 46 0 1 1 77 102" stroke-width="5"/>
+                <text class="ows-svg-big acc-fill" x="120" y="94" text-anchor="middle">95+</text>
+                <text class="ows-svg-t" x="72" y="148">LCP</text>
+                <text class="ows-svg-t" x="112" y="148">CLS</text>
+                <text class="ows-svg-t" x="150" y="148">INP</text>
+              </svg>
+              <span class="ows-st__cap">Core Web Vitals</span>
+            </div>
+
+            <!-- /08 Backend & APIs: Diagram (Col 4, Row 3) + Text (Col 4, Row 4) -->
+            <div class="ows-st ows-st--img" style="--mc:4;--mr:3;--d:0.22s" aria-hidden="true">
+              <svg class="ows-pd" viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Server Stack -->
+                <rect pathLength="1" x="32" y="34" width="108" height="28" rx="4"/>
+                <circle class="acc" cx="46" cy="48" r="3"/>
+                <line pathLength="1" class="l2" x1="58" y1="48" x2="126" y2="48"/>
+                <rect pathLength="1" x="32" y="72" width="108" height="28" rx="4"/>
+                <circle class="acc" cx="46" cy="86" r="3"/>
+                <line pathLength="1" class="l2" x1="58" y1="86" x2="126" y2="86"/>
+                <rect pathLength="1" x="32" y="110" width="108" height="28" rx="4"/>
+                <circle class="l2" cx="46" cy="124" r="3"/>
+                <line pathLength="1" class="l3" x1="58" y1="124" x2="118" y2="124"/>
+                <!-- API Connector Lines -->
+                <path pathLength="1" class="acc" d="M140 48 H162 V86 H140"/>
+                <line pathLength="1" class="acc" x1="162" y1="86" x2="174" y2="86"/>
+                <text class="ows-svg-t acc-fill" x="180" y="52">API</text>
+                <text class="ows-svg-t" x="180" y="89">Node</text>
+                <text class="ows-svg-t" x="180" y="126">Python</text>
+              </svg>
+              <span class="ows-st__cap">Backend &amp; APIs</span>
+            </div>
+
+            <article class="ows-st ows-st--txt" style="--mc:4;--mr:4;--d:0.26s">
+              <div class="ows-st__top">
+                <span class="ows-idx">/08</span>
+                <svg class="ows-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect pathLength="1" x="3" y="4" width="18" height="6" rx="1.5"/>
+                  <rect pathLength="1" x="3" y="14" width="18" height="6" rx="1.5"/>
+                  <line pathLength="1" x1="7" y1="7" x2="7.01" y2="7"/>
+                  <line pathLength="1" x1="7" y1="17" x2="7.01" y2="17"/>
+                </svg>
+              </div>
+              <div class="ows-st__body">
+                <h3 class="ows-st__t">Backend &amp; API Systems</h3>
+                <p class="ows-st__line">Custom Node.js &amp; Python backends, REST API integrations, and AI workflow automation.</p>
+                <span class="ows-chip">Node &middot; Python &middot; AI</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Changers Studio-style Pinned Horizontal Featured Work -->
+      <section class="cs-fw-section" id="featuredWork" aria-label="Featured work showcase">
+        <div class="cs-fw-top">
+          <span>Featured work</span>
+          <span class="cs-fw-count" id="csFwCount">(01 / 04)</span>
+        </div>
+
+        <div class="cs-fw-track" id="csFwTrack">
+          <!-- Slide 1: Sugar-Meter -->
+          <article class="cs-fw-slide" data-bg="#071E22" style="--cs-accent:#5EEAD4">
+            <div class="cs-fw-title-band">
+              <h2 class="cs-fw-title">Sugar-Meter Converter</h2>
+            </div>
+            <div class="cs-fw-mid">
+              <div class="cs-fw-meta">
+                <div>
+                  <div class="cs-fw-label">Services &amp; Stack</div>
+                  <ul class="cs-fw-services">
+                    <li>Healthcare UI &amp; LCD Screen</li>
+                    <li>HTML5 &middot; CSS3 &middot; Vanilla JS</li>
+                    <li>Dark / Light Mode Sync</li>
+                  </ul>
+                </div>
+                <span class="cs-fw-badge">Live Web App &middot; 01</span>
+              </div>
+              <div class="cs-fw-visual" style="background:linear-gradient(135deg,#0B3A40,#07131E)">
+                <div class="cs-mock">
+                  <div style="font-size:13px;color:#5EEAD4;margin-bottom:8px">mg/dL &harr; mmol/L</div>
+                  <div class="cs-mock-big">100</div>
+                  <div class="cs-mock-sub">5.6 mmol/L &middot; Normal</div>
+                </div>
+              </div>
+            </div>
+            <div class="cs-fw-bottom">
+              <p class="cs-fw-desc">One-glance interactive blood glucose converter between mg/dL and mmol/L with standalone LCD thresholds and instant dual-way input.</p>
+              <span class="cs-fw-year">2026</span>
+              <a class="cs-fw-link" href="projects/Sugar-Meter/index.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Preview</a>
+            </div>
+          </article>
+
+          <!-- Slide 2: Amits Toolkit -->
+          <article class="cs-fw-slide" data-bg="#121130" style="--cs-accent:#A5B4FC">
+            <div class="cs-fw-title-band">
+              <h2 class="cs-fw-title">Amits Toolkit</h2>
+            </div>
+            <div class="cs-fw-mid">
+              <div class="cs-fw-meta">
+                <div>
+                  <div class="cs-fw-label">Services &amp; Stack</div>
+                  <ul class="cs-fw-services">
+                    <li>8-in-1 Client-Side Dev Suite</li>
+                    <li>Canvas API &middot; JSZip &middot; Pako</li>
+                    <li>Sidebar Dashboard Layout</li>
+                  </ul>
+                </div>
+                <span class="cs-fw-badge">Browser Suite &middot; 02</span>
+              </div>
+              <div class="cs-fw-visual" style="background:linear-gradient(135deg,#271A58,#0B1126)">
+                <div class="cs-mock">
+                  <div class="cs-mock-chips">
+                    <span>TEXT</span><span>FAVICON</span><span>COMPRESS</span><span>CROP</span>
+                    <span>FONTS</span><span>HEX/RGBA</span><span>GRADIENT</span><span>FILTERS</span>
+                  </div>
+                  <div class="cs-mock-sub" style="margin-top:20px">100% Client-Side &middot; Zero Upload</div>
+                </div>
+              </div>
+            </div>
+            <div class="cs-fw-bottom">
+              <p class="cs-fw-desc">Frontend utility suite featuring text cleanup, favicon/.ico generator, batch image compressor, cropper, font converter, and CSS tools.</p>
+              <span class="cs-fw-year">2026</span>
+              <a class="cs-fw-link" href="projects/Toolskit/index.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Preview</a>
+            </div>
+          </article>
+
+          <!-- Slide 3: Weather Studio -->
+          <article class="cs-fw-slide" data-bg="#24170D" style="--cs-accent:#FCD34D">
+            <div class="cs-fw-title-band">
+              <h2 class="cs-fw-title">Weather Studio</h2>
+            </div>
+            <div class="cs-fw-mid">
+              <div class="cs-fw-meta">
+                <div>
+                  <div class="cs-fw-label">Services &amp; Stack</div>
+                  <ul class="cs-fw-services">
+                    <li>Open-Meteo Real-Time API</li>
+                    <li>City Search &amp; Geolocation</li>
+                    <li>14-Hour &amp; 7-Day Range Bars</li>
+                  </ul>
+                </div>
+                <span class="cs-fw-badge">Live API App &middot; 03</span>
+              </div>
+              <div class="cs-fw-visual" style="background:linear-gradient(135deg,#4A2810,#111827)">
+                <div class="cs-mock">
+                  <div class="cs-mock-big">24&deg;</div>
+                  <div class="cs-mock-sub">Bikaner &middot; Clear Sky &middot; Live</div>
+                </div>
+              </div>
+            </div>
+            <div class="cs-fw-bottom">
+              <p class="cs-fw-desc">Global live weather dashboard with &deg;C/&deg;F toggle, UV, wind, 14-hour strip, and a 7-day forecast built with zero API key overhead.</p>
+              <span class="cs-fw-year">2026</span>
+              <a class="cs-fw-link" href="projects/Weather-App/index.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Preview</a>
+            </div>
+          </article>
+
+          <!-- Slide 4: Word Clock Studio -->
+          <article class="cs-fw-slide" data-bg="#090E1C" style="--cs-accent:#38BDF8">
+            <div class="cs-fw-title-band">
+              <h2 class="cs-fw-title">Word Clock Studio</h2>
+            </div>
+            <div class="cs-fw-mid">
+              <div class="cs-fw-meta">
+                <div>
+                  <div class="cs-fw-label">Services &amp; Stack</div>
+                  <ul class="cs-fw-services">
+                    <li>16&times;13 Exact-Minute Matrix</li>
+                    <li>Intl Timezone Search</li>
+                    <li>One-Glance Side-by-Side UI</li>
+                  </ul>
+                </div>
+                <span class="cs-fw-badge">Typographic Clock &middot; 04</span>
+              </div>
+              <div class="cs-fw-visual" style="background:linear-gradient(135deg,#04070E,#0C172B)">
+                <div class="cs-mock">
+                  <div class="cs-mock-matrix">
+                    <div><b>I T</b> L <b>I S</b> X T <b>T E N</b></div>
+                    <div><b>F O R T Y</b> V <b>T W O</b></div>
+                    <div>A B Q Z <b>P M</b> &middot; I S T</div>
+                  </div>
+                  <div class="cs-mock-sub" style="margin-top:18px">Live India (IST) Matrix</div>
+                </div>
+              </div>
+            </div>
+            <div class="cs-fw-bottom">
+              <p class="cs-fw-desc">Exact-minute typographic word clock with full country/city timezone search, live 2&times;2 telemetry grid, and zero-scroll one-glance layout.</p>
+              <span class="cs-fw-year">2026</span>
+              <a class="cs-fw-link" href="projects/Word-Clock/index.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Preview</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Projects Section (Real Site Thumbnails + Counts) -->
+      <section class="section-pad" id="projects">
+        <div class="container">
+          <div class="ows-shead mb-4 reveal">
+            <div class="ows-shead-left">
+              <span class="ows-eyebrow" data-scramble>03 / Our Portfolio</span>
+              <h2 class="ows-title mb-0">Websites We&rsquo;ve <span class="gradient-text">Built</span></h2>
+            </div>
+            <p class="ows-desc">
+              A curated showcase of fast, responsive websites, storefronts, and portals delivered by iamitstudio across global brands.
+            </p>
+          </div>
+
+          <div class="pj-toolbar mb-4 reveal">
+            <div class="filter-pills mb-0" role="group" aria-label="Filter projects by category">
+              <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All <span class="count">18</span></button>
+              <button type="button" class="filter-btn" data-filter="corporate" aria-pressed="false">Corporate <span class="count">8</span></button>
+              <button type="button" class="filter-btn" data-filter="ecommerce" aria-pressed="false">E-Commerce <span class="count">3</span></button>
+              <button type="button" class="filter-btn" data-filter="education" aria-pressed="false">Education <span class="count">3</span></button>
+              <button type="button" class="filter-btn" data-filter="food" aria-pressed="false">Food &amp; Beverage <span class="count">4</span></button>
+            </div>
+            <a
+              class="btn-glow btn-glow-ghost py-2 px-3"
+              href="https://amitsutharbkn.github.io/iamitech/"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-magnetic
+            >
+              Full Archive <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="pj-masonry" id="projectsGrid">
+            <!-- Project Card 01 -->
+            <div class="col-md-6 project-col reveal" data-category="food" data-delay="0">
+              <article class="pj-card h-100">
+                <div class="pj-media">
+                  <img src="images/sites/site-02.jpg" alt="Each-a-Cup Singapore bubble tea website" loading="lazy" />
+                  <span class="pj-num font-monospace">01</span>
+                  <div class="pj-overlay">
+                    <button
+                      type="button"
+                      class="btn-glow btn-glow-primary py-2 px-3"
+                      data-project-preview
+                      data-img="images/sites/site-02.jpg"
+                      data-title="Each-a-Cup"
+                      data-category-label="Food & Beverage"
+                      data-desc="Singapore bubble tea storefront featuring vibrant product showcase, menu discovery, store locator, search, cart, and Deliveroo / Foodpanda / Grab ordering integration."
+                      data-stack="HTML5, SCSS, Bootstrap, JavaScript, Responsive UI"
+                    >
+                      <i class="fa-regular fa-eye" aria-hidden="true"></i> Quick View
+                    </button>
+                    <a
+                      href="https://www.each-a-cup.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-glow btn-glow-ghost py-2 px-3"
+                    >
+                      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Site
+                    </a>
+                  </div>
+                </div>
+                <div class="pj-body">
+                  <div class="pj-meta">
+                    <span class="pj-cat">Food &amp; Beverage</span>
+                    <span class="pj-metric font-monospace">E-Commerce &middot; Live Site</span>
+                  </div>
+                  <h3 class="pj-title">Each-a-Cup</h3>
+                  <p class="pj-desc">Singapore bubble tea storefront with menu discovery, store locator, cart, and Deliveroo / Foodpanda / Grab ordering links.</p>
+                  <div class="pj-foot">
+                    <div class="pj-tags">
+                      <span class="tech-chip">HTML5 / SCSS</span>
+                      <span class="tech-chip">Bootstrap</span>
+                      <span class="tech-chip">JavaScript</span>
+                    </div>
+                    <a href="https://www.each-a-cup.com/" target="_blank" rel="noopener noreferrer" class="small font-monospace text-info text-decoration-none fw-semibold">
+                      Visit &nearr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Project Card 02 -->
+            <div class="col-md-6 project-col reveal" data-category="ecommerce" data-delay="60">
+              <article class="pj-card h-100">
+                <div class="pj-media">
+                  <img src="images/sites/site-04.jpg" alt="HM World Group — Curtains and Blinds Singapore" loading="lazy" />
+                  <span class="pj-num font-monospace">02</span>
+                  <div class="pj-overlay">
+                    <button
+                      type="button"
+                      class="btn-glow btn-glow-primary py-2 px-3"
+                      data-project-preview
+                      data-img="images/sites/site-04.jpg"
+                      data-title="HM World Group"
+                      data-category-label="E-Commerce · Curtains & Blinds"
+                      data-desc="Customised curtains, indoor and outdoor blinds specialist in Singapore featuring category navigation, portfolio gallery, blog, site search, and shop flow."
+                      data-stack="HTML5, CSS3, Shopify UI, Responsive Grid, W3C Clean"
+                    >
+                      <i class="fa-regular fa-eye" aria-hidden="true"></i> Quick View
+                    </button>
+                    <a
+                      href="https://hmworldgroup.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-glow btn-glow-ghost py-2 px-3"
+                    >
+                      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Site
+                    </a>
+                  </div>
+                </div>
+                <div class="pj-body">
+                  <div class="pj-meta">
+                    <span class="pj-cat">E-Commerce</span>
+                    <span class="pj-metric font-monospace">Curtains &amp; Blinds &middot; Live Site</span>
+                  </div>
+                  <h3 class="pj-title">HM World Group</h3>
+                  <p class="pj-desc">Customised curtains, indoor &amp; outdoor blinds specialist in Singapore with portfolio gallery, search, and shop flow.</p>
+                  <div class="pj-foot">
+                    <div class="pj-tags">
+                      <span class="tech-chip">Shopify UI</span>
+                      <span class="tech-chip">Responsive Grid</span>
+                      <span class="tech-chip">CSS3</span>
+                    </div>
+                    <a href="https://hmworldgroup.com/" target="_blank" rel="noopener noreferrer" class="small font-monospace text-info text-decoration-none fw-semibold">
+                      Visit &nearr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Project Card 03 -->
+            <div class="col-md-6 project-col reveal" data-category="education" data-delay="0">
+              <article class="pj-card h-100">
+                <div class="pj-media">
+                  <img src="images/sites/site-05.jpg" alt="Amity Global Institute Singapore website" loading="lazy" />
+                  <span class="pj-num font-monospace">03</span>
+                  <div class="pj-overlay">
+                    <button
+                      type="button"
+                      class="btn-glow btn-glow-primary py-2 px-3"
+                      data-project-preview
+                      data-img="images/sites/site-05.jpg"
+                      data-title="Amity Global Institute"
+                      data-category-label="Education · Higher Learning"
+                      data-desc="Singapore global institute portal featuring interactive programme finder search, university partner pages, admissions flow, and multi-language navigation."
+                      data-stack="WordPress, Elementor Pro, HTML5 / SCSS, Responsive UI"
+                    >
+                      <i class="fa-regular fa-eye" aria-hidden="true"></i> Quick View
+                    </button>
+                    <a
+                      href="https://www.amitysingapore.sg/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-glow btn-glow-ghost py-2 px-3"
+                    >
+                      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Site
+                    </a>
+                  </div>
+                </div>
+                <div class="pj-body">
+                  <div class="pj-meta">
+                    <span class="pj-cat">Education</span>
+                    <span class="pj-metric font-monospace">Higher Education &middot; Live Site</span>
+                  </div>
+                  <h3 class="pj-title">Amity Global Institute</h3>
+                  <p class="pj-desc">Singapore institute portal with interactive programme finder, university partners, admissions flow, and multi-language nav.</p>
+                  <div class="pj-foot">
+                    <div class="pj-tags">
+                      <span class="tech-chip">WordPress</span>
+                      <span class="tech-chip">HTML5 / SCSS</span>
+                    </div>
+                    <a href="https://www.amitysingapore.sg/" target="_blank" rel="noopener noreferrer" class="small font-monospace text-info text-decoration-none fw-semibold">
+                      Visit &nearr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Project Card 04 -->
+            <div class="col-md-6 project-col reveal" data-category="food" data-delay="60">
+              <article class="pj-card h-100">
+                <div class="pj-media">
+                  <img src="images/sites/site-06.jpg" alt="Gan Hup Lee — Singapore's Leading Rice Specialist" loading="lazy" />
+                  <span class="pj-num font-monospace">04</span>
+                  <div class="pj-overlay">
+                    <button
+                      type="button"
+                      class="btn-glow btn-glow-primary py-2 px-3"
+                      data-project-preview
+                      data-img="images/sites/site-06.jpg"
+                      data-title="Gan Hup Lee"
+                      data-category-label="Food & Beverage · Since 1949"
+                      data-desc="Singapore's leading rice specialist website featuring brand storytelling, product catalog, multi-language support, wishlist, search, and online shop flow."
+                      data-stack="HTML5, SCSS, Bootstrap, JavaScript, Responsive E-Commerce"
+                    >
+                      <i class="fa-regular fa-eye" aria-hidden="true"></i> Quick View
+                    </button>
+                    <a
+                      href="https://ganhuplee.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-glow btn-glow-ghost py-2 px-3"
+                    >
+                      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Site
+                    </a>
+                  </div>
+                </div>
+                <div class="pj-body">
+                  <div class="pj-meta">
+                    <span class="pj-cat">Food &amp; Beverage</span>
+                    <span class="pj-metric font-monospace">Rice Specialist &middot; Live Site</span>
+                  </div>
+                  <h3 class="pj-title">Gan Hup Lee</h3>
+                  <p class="pj-desc">Singapore&rsquo;s leading rice specialist (since 1949) with brand catalog, wishlist, multi-language nav, and online shop.</p>
+                  <div class="pj-foot">
+                    <div class="pj-tags">
+                      <span class="tech-chip">HTML5 / SCSS</span>
+                      <span class="tech-chip">E-Commerce</span>
+                    </div>
+                    <a href="https://ganhuplee.com/" target="_blank" rel="noopener noreferrer" class="small font-monospace text-info text-decoration-none fw-semibold">
+                      Visit &nearr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Project Card 05 -->
+            <div class="col-md-6 project-col reveal" data-category="education" data-delay="0">
+              <article class="pj-card h-100">
+                <div class="pj-media">
+                  <img src="images/sites/site-07.jpg" alt="Coco Education — Singapore Tuition &amp; Enrichment Centre" loading="lazy" />
+                  <span class="pj-num font-monospace">05</span>
+                  <div class="pj-overlay">
+                    <button
+                      type="button"
+                      class="btn-glow btn-glow-primary py-2 px-3"
+                      data-project-preview
+                      data-img="images/sites/site-07.jpg"
+                      data-title="Coco Education"
+                      data-category-label="Education · Student Portal"
+                      data-desc="Singapore tuition and enrichment centre website featuring programme listings, fees &amp; schedule tables, student login, online registration, cart flow, and multi-language switcher."
+                      data-stack="HTML5, SCSS, Bootstrap, JavaScript, Responsive UI"
+                    >
+                      <i class="fa-regular fa-eye" aria-hidden="true"></i> Quick View
+                    </button>
+                    <a
+                      href="https://sgcocoedu.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-glow btn-glow-ghost py-2 px-3"
+                    >
+                      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Site
+                    </a>
+                  </div>
+                </div>
+                <div class="pj-body">
+                  <div class="pj-meta">
+                    <span class="pj-cat">Education</span>
+                    <span class="pj-metric font-monospace">Student Portal &middot; Live Site</span>
+                  </div>
+                  <h3 class="pj-title">Coco Education</h3>
+                  <p class="pj-desc">Tuition &amp; enrichment portal with programmes, fees &amp; schedules, student login, registration, and cart flow.</p>
+                  <div class="pj-foot">
+                    <div class="pj-tags">
+                      <span class="tech-chip">HTML5 / SCSS</span>
+                      <span class="tech-chip">Education UI</span>
+                    </div>
+                    <a href="https://sgcocoedu.com/" target="_blank" rel="noopener noreferrer" class="small font-monospace text-info text-decoration-none fw-semibold">
+                      Visit &nearr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Project Card 06 -->
+            <div class="col-md-6 project-col reveal" data-category="food" data-delay="60">
+              <article class="pj-card h-100">
+                <div class="pj-media">
+                  <img src="images/sites/site-08.jpg" alt="Cake Spade — Artisan Bakery &amp; Cake Shop" loading="lazy" />
+                  <span class="pj-num font-monospace">06</span>
+                  <div class="pj-overlay">
+                    <button
+                      type="button"
+                      class="btn-glow btn-glow-primary py-2 px-3"
+                      data-project-preview
+                      data-img="images/sites/site-08.jpg"
+                      data-title="Cake Spade"
+                      data-category-label="Food & Beverage · Online Bakery"
+                      data-desc="Artisan bakery e-commerce storefront featuring best-seller showcases, assorted cake platter promos, search, customer account, store locator, and shopping cart flow."
+                      data-stack="HTML5, SCSS, Bootstrap, JavaScript, E-Commerce UI"
+                    >
+                      <i class="fa-regular fa-eye" aria-hidden="true"></i> Quick View
+                    </button>
+                    <a
+                      href="https://cakespade.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-glow btn-glow-ghost py-2 px-3"
+                    >
+                      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Site
+                    </a>
+                  </div>
+                </div>
+                <div class="pj-body">
+                  <div class="pj-meta">
+                    <span class="pj-cat">Food &amp; Beverage</span>
+                    <span class="pj-metric font-monospace">Bakery Store &middot; Live Site</span>
+                  </div>
+                  <h3 class="pj-title">Cake Spade</h3>
+                  <p class="pj-desc">Artisan bakery storefront with best-seller showcases, cake platter promos, store locator, and cart flow.</p>
+                  <div class="pj-foot">
+                    <div class="pj-tags">
+                      <span class="tech-chip">HTML5 / SCSS</span>
+                      <span class="tech-chip">E-Commerce</span>
+                    </div>
+                    <a href="https://cakespade.com/" target="_blank" rel="noopener noreferrer" class="small font-monospace text-info text-decoration-none fw-semibold">
+                      Visit &nearr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Project Card 07 -->
+            <div class="col-md-6 project-col reveal" data-category="corporate" data-delay="0">
+              <article class="pj-card h-100">
+                <div class="pj-media">
+                  <img src="images/sites/site-01.jpg" alt="Sentosa Golf Club Singapore" loading="lazy" />
+                  <span class="pj-num font-monospace">07</span>
+                  <div class="pj-overlay">
+                    <button
+                      type="button"
+                      class="btn-glow btn-glow-primary py-2 px-3"
+                      data-project-preview
+                      data-img="images/sites/site-01.jpg"
+                      data-title="Sentosa Golf Club"
+                      data-category-label="Corporate · Hospitality & Sports"
+                      data-desc="World-renowned championship golf club website in Singapore featuring full-screen hero storytelling, interactive slider, Shop Now store flow, and direct member/guest inquiry navigation."
+                      data-stack="HTML5, SCSS, Bootstrap, JavaScript, Responsive UI"
+                    >
+                      <i class="fa-regular fa-eye" aria-hidden="true"></i> Quick View
+                    </button>
+                    <a
+                      href="https://sentosagolf.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-glow btn-glow-ghost py-2 px-3"
+                    >
+                      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Site
+                    </a>
+                  </div>
+                </div>
+                <div class="pj-body">
+                  <div class="pj-meta">
+                    <span class="pj-cat">Corporate</span>
+                    <span class="pj-metric font-monospace">Golf Club &middot; Live Site</span>
+                  </div>
+                  <h3 class="pj-title">Sentosa Golf Club</h3>
+                  <p class="pj-desc">Championship golf club site with full-bleed hero slider, shop flow, and refined Singapore hospitality UI.</p>
+                  <div class="pj-foot">
+                    <div class="pj-tags">
+                      <span class="tech-chip">HTML5 / SCSS</span>
+                      <span class="tech-chip">Hospitality UI</span>
+                    </div>
+                    <a href="https://sentosagolf.com/" target="_blank" rel="noopener noreferrer" class="small font-monospace text-info text-decoration-none fw-semibold">
+                      Visit &nearr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Project Card 08 -->
+            <div class="col-md-6 project-col reveal" data-category="corporate" data-delay="60">
+              <article class="pj-card h-100">
+                <div class="pj-media">
+                  <img src="images/sites/site-03.jpg" alt="Chip Aik Aluminium — Architectural Systems" loading="lazy" />
+                  <span class="pj-num font-monospace">08</span>
+                  <div class="pj-overlay">
+                    <button
+                      type="button"
+                      class="btn-glow btn-glow-primary py-2 px-3"
+                      data-project-preview
+                      data-img="images/sites/site-03.jpg"
+                      data-title="Chip Aik Aluminium"
+                      data-category-label="Corporate · Architectural Systems"
+                      data-desc="Singapore architectural aluminium specialist website featuring split-diagonal hero carousel, product systems catalog, downloads/resources hub, project showcase, cart, and quick-contact dock."
+                      data-stack="HTML5, SCSS, Bootstrap, JavaScript, B2B Catalog"
+                    >
+                      <i class="fa-regular fa-eye" aria-hidden="true"></i> Quick View
+                    </button>
+                    <a
+                      href="https://www.chipaik.com.sg/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-glow btn-glow-ghost py-2 px-3"
+                    >
+                      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Site
+                    </a>
+                  </div>
+                </div>
+                <div class="pj-body">
+                  <div class="pj-meta">
+                    <span class="pj-cat">Corporate</span>
+                    <span class="pj-metric font-monospace">B2B Catalog &middot; Live Site</span>
+                  </div>
+                  <h3 class="pj-title">Chip Aik Aluminium</h3>
+                  <p class="pj-desc">Architectural aluminium systems site with diagonal hero carousel, resource downloads, project showcase, and B2B catalog.</p>
+                  <div class="pj-foot">
+                    <div class="pj-tags">
+                      <span class="tech-chip">HTML5 / SCSS</span>
+                      <span class="tech-chip">B2B Catalog</span>
+                    </div>
+                    <a href="https://www.chipaik.com.sg/" target="_blank" rel="noopener noreferrer" class="small font-monospace text-info text-decoration-none fw-semibold">
+                      Visit &nearr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Project Card 09 -->
+            <div class="col-md-6 project-col reveal" data-category="corporate" data-delay="0">
+              <article class="pj-card h-100">
+                <div class="pj-media">
+                  <img src="images/sites/site-09.jpg" alt="ENFORCE — Automatic Doors, Gates &amp; Barriers" loading="lazy" />
+                  <span class="pj-num font-monospace">09</span>
+                  <div class="pj-overlay">
+                    <button
+                      type="button"
+                      class="btn-glow btn-glow-primary py-2 px-3"
+                      data-project-preview
+                      data-img="images/sites/site-09.jpg"
+                      data-title="ENFORCE"
+                      data-category-label="Corporate · Automation Systems"
+                      data-desc="Singapore automatic doors, sliding gates, barriers, and operable walls specialist featuring hero slider, product &amp; solutions catalog, after-sales service, blogs, and online shop cart."
+                      data-stack="HTML5, SCSS, Bootstrap, JavaScript, Responsive UI"
+                    >
+                      <i class="fa-regular fa-eye" aria-hidden="true"></i> Quick View
+                    </button>
+                    <a
+                      href="https://www.enforce.com.sg/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-glow btn-glow-ghost py-2 px-3"
+                    >
+                      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Site
+                    </a>
+                  </div>
+                </div>
+                <div class="pj-body">
+                  <div class="pj-meta">
+                    <span class="pj-cat">Corporate</span>
+                    <span class="pj-metric font-monospace">Automation &middot; Live Site</span>
+                  </div>
+                  <h3 class="pj-title">ENFORCE</h3>
+                  <p class="pj-desc">Automatic doors, gates &amp; barriers specialist with product solutions, hero slider, after-sales hub, and shop cart.</p>
+                  <div class="pj-foot">
+                    <div class="pj-tags">
+                      <span class="tech-chip">HTML5 / SCSS</span>
+                      <span class="tech-chip">Catalog UI</span>
+                    </div>
+                    <a href="https://www.enforce.com.sg/" target="_blank" rel="noopener noreferrer" class="small font-monospace text-info text-decoration-none fw-semibold">
+                      Visit &nearr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Project Card 10 -->
+            <div class="col-md-6 project-col reveal" data-category="ecommerce" data-delay="60">
+              <article class="pj-card h-100">
+                <div class="pj-media">
+                  <img src="images/sites/site-10.jpg" alt="MasmasGroomers — Pet Grooming Services" loading="lazy" />
+                  <span class="pj-num font-monospace">10</span>
+                  <div class="pj-overlay">
+                    <button
+                      type="button"
+                      class="btn-glow btn-glow-primary py-2 px-3"
+                      data-project-preview
+                      data-img="images/sites/site-10.jpg"
+                      data-title="MasmasGroomers"
+                      data-category-label="E-Commerce · Pet Grooming"
+                      data-desc="Singapore pet grooming centre website featuring playful dark hero slider, service listings, product shop, gallery, testimonials, wishlist/cart, and direct appointment booking."
+                      data-stack="HTML5, SCSS, Bootstrap, JavaScript, Booking &amp; Shop UI"
+                    >
+                      <i class="fa-regular fa-eye" aria-hidden="true"></i> Quick View
+                    </button>
+                    <a
+                      href="https://masmasgroomers.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-glow btn-glow-ghost py-2 px-3"
+                    >
+                      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Site
+                    </a>
+                  </div>
+                </div>
+                <div class="pj-body">
+                  <div class="pj-meta">
+                    <span class="pj-cat">E-Commerce</span>
+                    <span class="pj-metric font-monospace">Booking + Shop &middot; Live Site</span>
+                  </div>
+                  <h3 class="pj-title">MasmasGroomers</h3>
+                  <p class="pj-desc">Pet grooming centre with appointment booking, product shop, gallery, testimonials, wishlist, and cart flow.</p>
+                  <div class="pj-foot">
+                    <div class="pj-tags">
+                      <span class="tech-chip">HTML5 / SCSS</span>
+                      <span class="tech-chip">Booking &amp; Shop</span>
+                    </div>
+                    <a href="https://masmasgroomers.com/" target="_blank" rel="noopener noreferrer" class="small font-monospace text-info text-decoration-none fw-semibold">
+                      Visit &nearr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Project Card 11 -->
+            <div class="col-md-6 project-col reveal" data-category="corporate" data-delay="0">
+              <article class="pj-card h-100">
+                <div class="pj-media">
+                  <img src="images/sites/site-11.jpg" alt="Victory Marine Safety — Maritime Fire Safety Solutions" loading="lazy" />
+                  <span class="pj-num font-monospace">11</span>
+                  <div class="pj-overlay">
+                    <button
+                      type="button"
+                      class="btn-glow btn-glow-primary py-2 px-3"
+                      data-project-preview
+                      data-img="images/sites/site-11.jpg"
+                      data-title="Victory Marine Safety"
+                      data-category-label="Corporate · Maritime Safety"
+                      data-desc="Maritime fire safety specialist website featuring full-bleed ocean hero, services, accreditation, case studies, search, wishlist, and online shop cart."
+                      data-stack="HTML5, SCSS, Bootstrap, JavaScript, Responsive UI"
+                    >
+                      <i class="fa-regular fa-eye" aria-hidden="true"></i> Quick View
+                    </button>
+                    <a
+                      href="https://victorymarinesafety.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-glow btn-glow-ghost py-2 px-3"
+                    >
+                      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Site
+                    </a>
+                  </div>
+                </div>
+                <div class="pj-body">
+                  <div class="pj-meta">
+                    <span class="pj-cat">Corporate</span>
+                    <span class="pj-metric font-monospace">Maritime &middot; Live Site</span>
+                  </div>
+                  <h3 class="pj-title">Victory Marine Safety</h3>
+                  <p class="pj-desc">Maritime fire safety specialist with full-bleed ocean hero, accreditation, case studies, wishlist, and shop cart.</p>
+                  <div class="pj-foot">
+                    <div class="pj-tags">
+                      <span class="tech-chip">HTML5 / SCSS</span>
+                      <span class="tech-chip">Maritime UI</span>
+                    </div>
+                    <a href="https://victorymarinesafety.com/" target="_blank" rel="noopener noreferrer" class="small font-monospace text-info text-decoration-none fw-semibold">
+                      Visit &nearr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Project Card 12 -->
+            <div class="col-md-6 project-col reveal" data-category="corporate" data-delay="60">
+              <article class="pj-card h-100">
+                <div class="pj-media">
+                  <img src="images/sites/site-12.jpg" alt="Hanwha Offshore Singapore — Global Energy Contractor" loading="lazy" />
+                  <span class="pj-num font-monospace">12</span>
+                  <div class="pj-overlay">
+                    <button
+                      type="button"
+                      class="btn-glow btn-glow-primary py-2 px-3"
+                      data-project-preview
+                      data-img="images/sites/site-12.jpg"
+                      data-title="Hanwha Offshore Singapore"
+                      data-category-label="Corporate · Offshore & Energy"
+                      data-desc="Global multi-disciplinary energy market contractor website featuring vertical sidebar navigation, fullscreen hero slider, slide indicators, quick search, and smooth scroll cue."
+                      data-stack="HTML5, SCSS, Bootstrap, JavaScript, Corporate UI"
+                    >
+                      <i class="fa-regular fa-eye" aria-hidden="true"></i> Quick View
+                    </button>
+                    <a
+                      href="https://www.hanwhaoffshoresingapore.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-glow btn-glow-ghost py-2 px-3"
+                    >
+                      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Site
+                    </a>
+                  </div>
+                </div>
+                <div class="pj-body">
+                  <div class="pj-meta">
+                    <span class="pj-cat">Corporate</span>
+                    <span class="pj-metric font-monospace">Energy Sector &middot; Live Site</span>
+                  </div>
+                  <h3 class="pj-title">Hanwha Offshore Singapore</h3>
+                  <p class="pj-desc">Global offshore energy contractor featuring vertical sidebar navigation, fullscreen hero carousel, and industrial UI.</p>
+                  <div class="pj-foot">
+                    <div class="pj-tags">
+                      <span class="tech-chip">HTML5 / SCSS</span>
+                      <span class="tech-chip">Corporate UI</span>
+                    </div>
+                    <a href="https://www.hanwhaoffshoresingapore.com/" target="_blank" rel="noopener noreferrer" class="small font-monospace text-info text-decoration-none fw-semibold">
+                      Visit &nearr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Project Card 13 -->
+            <div class="col-md-6 project-col reveal" data-category="education" data-delay="0">
+              <article class="pj-card h-100">
+                <div class="pj-media">
+                  <img src="images/sites/site-13.jpg" alt="WUSA — Worldwide Union Star Achievers" loading="lazy" />
+                  <span class="pj-num font-monospace">13</span>
+                  <div class="pj-overlay">
+                    <button
+                      type="button"
+                      class="btn-glow btn-glow-primary py-2 px-3"
+                      data-project-preview
+                      data-img="images/sites/site-13.jpg"
+                      data-title="WUSA Sports Academy"
+                      data-category-label="Education · Youth Sports"
+                      data-desc="Singapore youth sports academy website featuring training schedules, services, products shop, gallery, testimonials, news &amp; events, wishlist, and cart checkout."
+                      data-stack="HTML5, SCSS, Bootstrap, JavaScript, Responsive UI"
+                    >
+                      <i class="fa-regular fa-eye" aria-hidden="true"></i> Quick View
+                    </button>
+                    <a
+                      href="https://www.wusa.sg/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-glow btn-glow-ghost py-2 px-3"
+                    >
+                      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Site
+                    </a>
+                  </div>
+                </div>
+                <div class="pj-body">
+                  <div class="pj-meta">
+                    <span class="pj-cat">Education</span>
+                    <span class="pj-metric font-monospace">Sports Academy &middot; Live Site</span>
+                  </div>
+                  <h3 class="pj-title">WUSA Sports Academy</h3>
+                  <p class="pj-desc">Youth sports academy portal with training schedules, product store, gallery, news &amp; events, and cart flow.</p>
+                  <div class="pj-foot">
+                    <div class="pj-tags">
+                      <span class="tech-chip">HTML5 / SCSS</span>
+                      <span class="tech-chip">Academy UI</span>
+                    </div>
+                    <a href="https://www.wusa.sg/" target="_blank" rel="noopener noreferrer" class="small font-monospace text-info text-decoration-none fw-semibold">
+                      Visit &nearr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Project Card 14 -->
+            <div class="col-md-6 project-col reveal" data-category="corporate" data-delay="60">
+              <article class="pj-card h-100">
+                <div class="pj-media">
+                  <img src="images/sites/site-14.jpg" alt="Power Partners — Air Water Inc." loading="lazy" />
+                  <span class="pj-num font-monospace">14</span>
+                  <div class="pj-overlay">
+                    <button
+                      type="button"
+                      class="btn-glow btn-glow-primary py-2 px-3"
+                      data-project-preview
+                      data-img="images/sites/site-14.jpg"
+                      data-title="Power Partners (AWI)"
+                      data-category-label="Corporate · Engineering & Energy"
+                      data-desc="Air Water Inc. subsidiary website showcasing integrated engineering solutions, system services, media/downloads hub, hero slider, and Get a Quote lead flow."
+                      data-stack="HTML5, SCSS, Bootstrap, JavaScript, Corporate UI"
+                    >
+                      <i class="fa-regular fa-eye" aria-hidden="true"></i> Quick View
+                    </button>
+                    <a
+                      href="https://www.powerpartners-awi.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-glow btn-glow-ghost py-2 px-3"
+                    >
+                      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Site
+                    </a>
+                  </div>
+                </div>
+                <div class="pj-body">
+                  <div class="pj-meta">
+                    <span class="pj-cat">Corporate</span>
+                    <span class="pj-metric font-monospace">Engineering &middot; Live Site</span>
+                  </div>
+                  <h3 class="pj-title">Power Partners (AWI)</h3>
+                  <p class="pj-desc">Engineering &amp; energy solutions site with integrated services, downloads hub, hero carousel, and quote flow.</p>
+                  <div class="pj-foot">
+                    <div class="pj-tags">
+                      <span class="tech-chip">HTML5 / SCSS</span>
+                      <span class="tech-chip">Corporate UI</span>
+                    </div>
+                    <a href="https://www.powerpartners-awi.com/" target="_blank" rel="noopener noreferrer" class="small font-monospace text-info text-decoration-none fw-semibold">
+                      Visit &nearr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Project Card 15 -->
+            <div class="col-md-6 project-col reveal" data-category="ecommerce" data-delay="0">
+              <article class="pj-card h-100">
+                <div class="pj-media">
+                  <img src="images/sites/site-15.jpg" alt="Singapore Blinds — Window Blinds &amp; Furnishing" loading="lazy" />
+                  <span class="pj-num font-monospace">15</span>
+                  <div class="pj-overlay">
+                    <button
+                      type="button"
+                      class="btn-glow btn-glow-primary py-2 px-3"
+                      data-project-preview
+                      data-img="images/sites/site-15.jpg"
+                      data-title="Singapore Blinds"
+                      data-category-label="E-Commerce · Window Furnishings"
+                      data-desc="Minimal monochrome window blinds and soft furnishing storefront featuring product catalog, gallery, wishlist, search, account, and online cart checkout."
+                      data-stack="HTML5, SCSS, Bootstrap, JavaScript, E-Commerce UI"
+                    >
+                      <i class="fa-regular fa-eye" aria-hidden="true"></i> Quick View
+                    </button>
+                    <a
+                      href="https://singaporeblinds.com.sg/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-glow btn-glow-ghost py-2 px-3"
+                    >
+                      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Site
+                    </a>
+                  </div>
+                </div>
+                <div class="pj-body">
+                  <div class="pj-meta">
+                    <span class="pj-cat">E-Commerce</span>
+                    <span class="pj-metric font-monospace">Furnishings &middot; Live Site</span>
+                  </div>
+                  <h3 class="pj-title">Singapore Blinds</h3>
+                  <p class="pj-desc">Minimal monochrome window blinds store with product catalog, gallery, wishlist, and online shop cart.</p>
+                  <div class="pj-foot">
+                    <div class="pj-tags">
+                      <span class="tech-chip">HTML5 / SCSS</span>
+                      <span class="tech-chip">E-Commerce</span>
+                    </div>
+                    <a href="https://singaporeblinds.com.sg/" target="_blank" rel="noopener noreferrer" class="small font-monospace text-info text-decoration-none fw-semibold">
+                      Visit &nearr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Project Card 16 -->
+            <div class="col-md-6 project-col reveal" data-category="corporate" data-delay="60">
+              <article class="pj-card h-100">
+                <div class="pj-media">
+                  <img src="images/sites/site-16.jpg" alt="JA Redden — Ventilation &amp; HVAC Solutions" loading="lazy" />
+                  <span class="pj-num font-monospace">16</span>
+                  <div class="pj-overlay">
+                    <button
+                      type="button"
+                      class="btn-glow btn-glow-primary py-2 px-3"
+                      data-project-preview
+                      data-img="images/sites/site-16.jpg"
+                      data-title="JA Redden"
+                      data-category-label="Corporate · Ventilation & HVAC"
+                      data-desc="Ventilation and HVAC engineering specialist website featuring industrial hero showcase, product catalog, partners/clients hub, cloud library, wishlist, and online store cart."
+                      data-stack="HTML5, SCSS, Bootstrap, JavaScript, B2B Storefront"
+                    >
+                      <i class="fa-regular fa-eye" aria-hidden="true"></i> Quick View
+                    </button>
+                    <a
+                      href="https://www.jaredden.com.sg/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-glow btn-glow-ghost py-2 px-3"
+                    >
+                      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Site
+                    </a>
+                  </div>
+                </div>
+                <div class="pj-body">
+                  <div class="pj-meta">
+                    <span class="pj-cat">Corporate</span>
+                    <span class="pj-metric font-monospace">HVAC Systems &middot; Live Site</span>
+                  </div>
+                  <h3 class="pj-title">JA Redden</h3>
+                  <p class="pj-desc">Ventilation &amp; HVAC engineering site with industrial hero, cloud library, partners showcase, wishlist, and online store.</p>
+                  <div class="pj-foot">
+                    <div class="pj-tags">
+                      <span class="tech-chip">HTML5 / SCSS</span>
+                      <span class="tech-chip">B2B Store</span>
+                    </div>
+                    <a href="https://www.jaredden.com.sg/" target="_blank" rel="noopener noreferrer" class="small font-monospace text-info text-decoration-none fw-semibold">
+                      Visit &nearr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Project Card 17 -->
+            <div class="col-md-6 project-col reveal" data-category="food" data-delay="0">
+              <article class="pj-card h-100">
+                <div class="pj-media">
+                  <img src="images/sites/site-17.jpg" alt="Paris Baguette Singapore — Bakery &amp; Catering" loading="lazy" />
+                  <span class="pj-num font-monospace">17</span>
+                  <div class="pj-overlay">
+                    <button
+                      type="button"
+                      class="btn-glow btn-glow-primary py-2 px-3"
+                      data-project-preview
+                      data-img="images/sites/site-17.jpg"
+                      data-title="Paris Baguette"
+                      data-category-label="Food & Beverage · Bakery & Catering"
+                      data-desc="Paris Baguette Singapore website featuring islandwide online catering orders, takeaway &amp; delivery hub, product showcase, gift cards, store locator, and PB News carousel."
+                      data-stack="HTML5, SCSS, Bootstrap, JavaScript, Responsive F&amp;B UI"
+                    >
+                      <i class="fa-regular fa-eye" aria-hidden="true"></i> Quick View
+                    </button>
+                    <a
+                      href="https://www.parisbaguette.com.sg/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-glow btn-glow-ghost py-2 px-3"
+                    >
+                      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Site
+                    </a>
+                  </div>
+                </div>
+                <div class="pj-body">
+                  <div class="pj-meta">
+                    <span class="pj-cat">Food &amp; Beverage</span>
+                    <span class="pj-metric font-monospace">Bakery &amp; Catering &middot; Live Site</span>
+                  </div>
+                  <h3 class="pj-title">Paris Baguette</h3>
+                  <p class="pj-desc">Bakery &amp; café site with online catering orders, takeaway &amp; delivery, gift cards, store locator, and PB News slider.</p>
+                  <div class="pj-foot">
+                    <div class="pj-tags">
+                      <span class="tech-chip">HTML5 / SCSS</span>
+                      <span class="tech-chip">F&amp;B Store</span>
+                    </div>
+                    <a href="https://www.parisbaguette.com.sg/" target="_blank" rel="noopener noreferrer" class="small font-monospace text-info text-decoration-none fw-semibold">
+                      Visit &nearr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Project Card 18 -->
+            <div class="col-md-6 project-col reveal" data-category="corporate" data-delay="60">
+              <article class="pj-card h-100">
+                <div class="pj-media">
+                  <img src="images/sites/site-18.jpg" alt="HSME — Hock Seng Marine Engineering" loading="lazy" />
+                  <span class="pj-num font-monospace">18</span>
+                  <div class="pj-overlay">
+                    <button
+                      type="button"
+                      class="btn-glow btn-glow-primary py-2 px-3"
+                      data-project-preview
+                      data-img="images/sites/site-18.jpg"
+                      data-title="HSME"
+                      data-category-label="Corporate · Marine Engineering"
+                      data-desc="Hock Seng Marine Engineering website featuring marine product catalog, engineering services, technical downloads hub, certifications, careers, multi-language translate toggle, and e-commerce checkout."
+                      data-stack="HTML5, SCSS, Bootstrap, JavaScript, B2B Storefront"
+                    >
+                      <i class="fa-regular fa-eye" aria-hidden="true"></i> Quick View
+                    </button>
+                    <a
+                      href="https://hsme.com.sg/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-glow btn-glow-ghost py-2 px-3"
+                    >
+                      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Site
+                    </a>
+                  </div>
+                </div>
+                <div class="pj-body">
+                  <div class="pj-meta">
+                    <span class="pj-cat">Corporate</span>
+                    <span class="pj-metric font-monospace">Marine Eng. &middot; Live Site</span>
+                  </div>
+                  <h3 class="pj-title">HSME</h3>
+                  <p class="pj-desc">Marine products &amp; engineering solutions site with technical downloads, certifications, multi-language support, and shop checkout.</p>
+                  <div class="pj-foot">
+                    <div class="pj-tags">
+                      <span class="tech-chip">HTML5 / SCSS</span>
+                      <span class="tech-chip">Marine B2B</span>
+                    </div>
+                    <a href="https://hsme.com.sg/" target="_blank" rel="noopener noreferrer" class="small font-monospace text-info text-decoration-none fw-semibold">
+                      Visit &nearr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials Section -->
+      <section class="section-pad" id="testimonials">
+        <div class="container">
+          <div class="text-center mb-5 reveal">
+            <span class="section-eyebrow" data-scramble>04 / Testimonials</span>
+            <h2 class="section-title">Kind Words &amp; <span class="gradient-text">Client Trust</span></h2>
+            <p class="section-subtitle mx-auto">
+              Feedback from clients and collaborators I&rsquo;ve partnered with over 9+ years of delivery.
+            </p>
+          </div>
+
+          <div class="reveal" id="testimonialCarousel">
+            <div class="testimonial-viewport">
+              <div class="testimonial-track" id="testimonialTrack">
+                <div class="testimonial-slide">
+                  <div class="glass-card testimonial-card">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <i class="fa-solid fa-quote-left quote-icon" aria-hidden="true"></i>
+                      <span class="tech-chip text-info">Verified Client Note</span>
+                    </div>
+                    <blockquote>
+                      &ldquo;Thank you for being the most amazing HTML expert ever. So skilled, and at the same
+                      time kind, patient and helpful. You made difficult things feel much less stressful, and I&rsquo;m
+                      really grateful for all your help.&rdquo;
+                    </blockquote>
+                    <div class="client-meta">
+                      <div class="d-flex align-items-center gap-3">
+                        <div class="client-avatar" aria-hidden="true">O</div>
+                        <div>
+                          <div class="fw-bold">Olivia</div>
+                          <div class="small text-secondary">Happy Client</div>
+                        </div>
+                      </div>
+                      <div class="text-warning small" aria-label="5 out of 5 stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="testimonial-slide">
+                  <div class="glass-card testimonial-card">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <i class="fa-solid fa-quote-left quote-icon" aria-hidden="true"></i>
+                      <span class="tech-chip text-info">Verified Client</span>
+                    </div>
+                    <blockquote>
+                      &ldquo;Working with Amit at iamitstudio was smooth from day one. He delivered a fast,
+                      clean, mobile-ready website with great attention to detail, clear communication, and
+                      on-time delivery. Highly recommended for any web project.&rdquo;
+                    </blockquote>
+                    <div class="client-meta">
+                      <div class="d-flex align-items-center gap-3">
+                        <div class="client-avatar" aria-hidden="true">MS</div>
+                        <div>
+                          <div class="fw-bold">Moolchand Suthar</div>
+                          <div class="small text-secondary">Satisfied Client</div>
+                        </div>
+                      </div>
+                      <div class="text-warning small" aria-label="5 out of 5 stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="testimonial-slide">
+                  <div class="glass-card testimonial-card">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <i class="fa-solid fa-quote-left quote-icon" aria-hidden="true"></i>
+                      <span class="tech-chip text-info">Frontend &amp; UI</span>
+                    </div>
+                    <blockquote>
+                      &ldquo;Amit turned our ideas and design screens into a sharp, pixel-accurate website that
+                      works effortlessly across desktop and mobile. Quick with updates and genuinely easy to
+                      collaborate with throughout the build.&rdquo;
+                    </blockquote>
+                    <div class="client-meta">
+                      <div class="d-flex align-items-center gap-3">
+                        <div class="client-avatar" aria-hidden="true">HD</div>
+                        <div>
+                          <div class="fw-bold">Hitesh Dabhi</div>
+                          <div class="small text-secondary">Verified Client</div>
+                        </div>
+                      </div>
+                      <div class="text-warning small" aria-label="5 out of 5 stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="testimonial-slide">
+                  <div class="glass-card testimonial-card">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <i class="fa-solid fa-quote-left quote-icon" aria-hidden="true"></i>
+                      <span class="tech-chip text-info">Web Development</span>
+                    </div>
+                    <blockquote>
+                      &ldquo;Very reliable and technically strong developer. The final site looks modern, loads
+                      super fast, and everything was delivered right on schedule without any hassle. Will
+                      definitely work with iamitstudio again.&rdquo;
+                    </blockquote>
+                    <div class="client-meta">
+                      <div class="d-flex align-items-center gap-3">
+                        <div class="client-avatar" aria-hidden="true">AS</div>
+                        <div>
+                          <div class="fw-bold">Ashok Solanki</div>
+                          <div class="small text-secondary">Verified Client</div>
+                        </div>
+                      </div>
+                      <div class="text-warning small" aria-label="5 out of 5 stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="testimonial-slide">
+                  <div class="glass-card testimonial-card">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <i class="fa-solid fa-quote-left quote-icon" aria-hidden="true"></i>
+                      <span class="tech-chip">Store Management App</span>
+                    </div>
+                    <blockquote>
+                      &ldquo;Amit built a clean, easy-to-use store management app for our offline shop that
+                      helps us track daily sales, stock, and billing in one place. Simple on both phone and
+                      counter PC, and super quick to learn.&rdquo;
+                    </blockquote>
+                    <div class="client-meta">
+                      <div class="d-flex align-items-center gap-3">
+                        <div class="client-avatar" aria-hidden="true">PS</div>
+                        <div>
+                          <div class="fw-bold">Priya Sharma</div>
+                          <div class="small text-secondary">Retail Store Owner</div>
+                        </div>
+                      </div>
+                      <div class="text-warning small" aria-label="5 out of 5 stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="testimonial-slide">
+                  <div class="glass-card testimonial-card">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <i class="fa-solid fa-quote-left quote-icon" aria-hidden="true"></i>
+                      <span class="tech-chip">Webflow &amp; WordPress</span>
+                    </div>
+                    <blockquote>
+                      &ldquo;Smooth handoff from concept to live launch — fast PageSpeed scores, zero horizontal
+                      overflow on mobile, and clean CMS structures that non-technical teams can update effortlessly.&rdquo;
+                    </blockquote>
+                    <div class="client-meta">
+                      <div class="d-flex align-items-center gap-3">
+                        <div class="client-avatar" aria-hidden="true">DT</div>
+                        <div>
+                          <div class="fw-bold">Daniel Tan</div>
+                          <div class="small text-secondary">Agency Partner</div>
+                        </div>
+                      </div>
+                      <div class="text-warning small" aria-label="5 out of 5 stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="slider-controls">
+              <button type="button" class="slider-btn" id="prevTestimonial" aria-label="Previous testimonial">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              </button>
+              <div class="slider-dots" id="testimonialDots" role="tablist" aria-label="Testimonial slides"></div>
+              <button type="button" class="slider-btn" id="nextTestimonial" aria-label="Next testimonial">
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section class="section-pad border-top" style="background: var(--bg-elevated);" id="contact">
+        <div class="container">
+          <div class="contact-panel ct-panel reveal">
+            <div class="row g-4 g-lg-5 align-items-stretch">
+              <div class="col-lg-5 ct-info-col">
+                <span class="section-eyebrow" data-scramble>05 / Contact</span>
+                <h2 class="section-title mb-3">Let&rsquo;s Work <span class="gradient-text">Together</span></h2>
+                <p class="text-secondary mb-4">
+                  Need a custom frontend, Webflow, WordPress, or Shopify build — or want to collaborate with <strong>@iamitstudio</strong>? Reach out directly.
+                </p>
+
+                <div class="ct-list">
+                  <a class="ct-item" href="mailto:amitsuthar101@gmail.com">
+                    <span class="ct-icon" aria-hidden="true">
+                      <i class="fa-regular fa-envelope"></i>
+                    </span>
+                    <span class="ct-meta">
+                      <span class="ct-label">Email</span>
+                      <span class="ct-value">amitsuthar101@gmail.com</span>
+                    </span>
+                  </a>
+
+                  <div class="ct-item">
+                    <span class="ct-icon" aria-hidden="true">
+                      <i class="fa-solid fa-phone"></i>
+                    </span>
+                    <span class="ct-meta">
+                      <span class="ct-label">Phone</span>
+                      <span class="ct-value">
+                        <a href="tel:+919001101762">+91 9001101762</a>
+                        <span class="ct-sep">/</span>
+                        <a href="tel:+919057532312">+91 9057532312</a>
+                      </span>
+                    </span>
+                  </div>
+
+                  <div class="ct-item">
+                    <span class="ct-icon" aria-hidden="true">
+                      <i class="fa-solid fa-location-dot"></i>
+                    </span>
+                    <span class="ct-meta">
+                      <span class="ct-label">Location</span>
+                      <span class="ct-value">Bikaner, Rajasthan, India</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-7 ct-form-col">
+                <form id="contactForm" class="ct-form" novalidate>
+                  <h3 class="h5 fw-bold mb-1">Send a Quick Message</h3>
+                  <p class="small text-secondary mb-4">Share a few details about your project and we&rsquo;ll get back to you.</p>
+                  <div class="row g-3">
+                    <div class="col-sm-6">
+                      <label for="visitorName" class="form-label small fw-semibold text-secondary">Your Name</label>
+                      <input type="text" class="form-control" id="visitorName" placeholder="e.g. John Doe" required />
+                    </div>
+                    <div class="col-sm-6">
+                      <label for="visitorEmail" class="form-label small fw-semibold text-secondary">Your Email</label>
+                      <input type="email" class="form-control" id="visitorEmail" placeholder="yourname@email.com" required />
+                    </div>
+                    <div class="col-12">
+                      <label for="visitorSubject" class="form-label small fw-semibold text-secondary">Subject</label>
+                      <input type="text" class="form-control" id="visitorSubject" placeholder="Website Build" />
+                    </div>
+                    <div class="col-12">
+                      <label for="visitorMessage" class="form-label small fw-semibold text-secondary">Project Details</label>
+                      <textarea class="form-control" id="visitorMessage" rows="4" placeholder="Tell me about your timeline, design files, or project goals..." required></textarea>
+                    </div>
+                    <div class="col-12 pt-1">
+                      <button type="submit" class="btn-glow btn-glow-primary px-4" data-magnetic>
+                        Send Message <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div id="formFeedback" role="status" aria-live="polite"></div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" id="footer">
+      <div class="footer-glow" aria-hidden="true"></div>
+      <div class="container position-relative">
+        <!-- Top Bento CTA + Animated AI Coding Boy Avatar -->
+        <div class="footer-hero-card ft-hero-card mb-5">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-7">
+              <div class="footer-status-pill mb-3">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Open for Client Builds &amp; Studio Collabs</span>
+              </div>
+              <h2 class="footer-cta-title mb-3">
+                Ready to ship something <span class="gradient-text">fast &amp; unforgettable?</span>
+              </h2>
+              <p class="footer-cta-sub mb-0">
+                9+ years of frontend craft at <strong>iamitstudio</strong> &mdash; turning Figma concepts into pixel-accurate Webflow, WordPress, Shopify &amp; custom UI experiences, plus dev tips on @iamitstudio.
+              </p>
+            </div>
+
+            <div class="col-lg-5 d-flex justify-content-center align-items-center">
+              <div class="footer-avatar-simple" id="footerAvatarCard" tabindex="0" role="button" aria-label="Interactive iamitstudio mascot">
+                <svg class="coding-boy-svg coding-boy-simple bot-mascot-svg" viewBox="0 0 240 206" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="botAura" cx="50%" cy="52%" r="48%">
+                      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.34" />
+                      <stop offset="52%" stop-color="#FFB547" stop-opacity="0.14" />
+                      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="botShell" x1="56" y1="42" x2="184" y2="162" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFFFFF" />
+                      <stop offset="45%" stop-color="#E2E8F0" />
+                      <stop offset="85%" stop-color="#94A3B8" />
+                      <stop offset="100%" stop-color="#64748B" />
+                    </linearGradient>
+                    <linearGradient id="botBody" x1="84" y1="132" x2="156" y2="178" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#F1F5F9" />
+                      <stop offset="60%" stop-color="#CBD5E1" />
+                      <stop offset="100%" stop-color="#64748B" />
+                    </linearGradient>
+                    <linearGradient id="botVisor" x1="66" y1="68" x2="174" y2="128" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#070E18" />
+                      <stop offset="55%" stop-color="#0F1C2E" />
+                      <stop offset="100%" stop-color="#172A40" />
+                    </linearGradient>
+                    <linearGradient id="botAccent" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#22D3EE" />
+                      <stop offset="100%" stop-color="#FFB547" />
+                    </linearGradient>
+                    <radialGradient id="eyeGlow" cx="50%" cy="50%" fx="38%" fy="34%" r="52%">
+                      <stop offset="0%" stop-color="#FFFFFF" />
+                      <stop offset="28%" stop-color="#67E8F9" />
+                      <stop offset="72%" stop-color="#22D3EE" />
+                      <stop offset="100%" stop-color="#0E7490" />
+                    </radialGradient>
+                    <filter id="botEyeBlur" x="-60%" y="-60%" width="220%" height="220%">
+                      <feGaussianBlur stdDeviation="3.4" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <!-- Soft Ambient Halo & Ground Shadow -->
+                  <circle cx="120" cy="100" r="88" fill="url(#botAura)" />
+                  <circle cx="120" cy="100" r="74" stroke="url(#botAccent)" stroke-opacity="0.28" stroke-width="1.1" stroke-dasharray="5 8" />
+                  <ellipse class="bot-shadow" cx="120" cy="188" rx="48" ry="8" fill="#04080D" fill-opacity="0.5" />
+
+                  <!-- Floating Bot Mascot -->
+                  <g class="bot-float">
+                    <!-- Floating Side Hands -->
+                    <g class="bot-hand-l">
+                      <ellipse cx="42" cy="146" rx="11" ry="15" transform="rotate(-18 42 146)" fill="url(#botShell)" />
+                      <ellipse cx="40" cy="144" rx="4" ry="7" transform="rotate(-18 40 144)" fill="#FFFFFF" fill-opacity="0.55" />
+                    </g>
+                    <g class="bot-hand-r">
+                      <ellipse cx="198" cy="146" rx="11" ry="15" transform="rotate(18 198 146)" fill="url(#botShell)" />
+                      <ellipse cx="200" cy="144" rx="4" ry="7" transform="rotate(18 200 144)" fill="#FFFFFF" fill-opacity="0.45" />
+                    </g>
+
+                    <!-- Minimal Rounded Body / Collar -->
+                    <path d="M84 152C84 136 100 130 120 130C140 130 156 136 156 152C156 168 140 176 120 176C100 176 84 168 84 152Z" fill="url(#botBody)" />
+                    <path d="M98 148C103 144 137 144 142 148" stroke="url(#botAccent)" stroke-width="3.2" stroke-linecap="round" opacity="0.9" />
+                    <circle cx="120" cy="158" r="5" fill="#0F172A" />
+                    <circle cx="120" cy="158" r="3" fill="#22D3EE" filter="url(#botEyeBlur)" />
+
+                    <!-- Head Group (subtly follows pointer) -->
+                    <g class="dev-head">
+                      <!-- Glowing Antenna -->
+                      <line x1="120" y1="50" x2="120" y2="33" stroke="#94A3B8" stroke-width="4.5" stroke-linecap="round" />
+                      <circle cx="120" cy="28" r="8" fill="url(#botAccent)" filter="url(#botEyeBlur)" />
+                      <circle cx="117.5" cy="25.5" r="2.4" fill="#FFFFFF" fill-opacity="0.88" />
+
+                      <!-- Ear Pods -->
+                      <rect x="40" y="80" width="16" height="34" rx="8" fill="#151C24" stroke="#22D3EE" stroke-width="2.2" />
+                      <line x1="48" y1="88" x2="48" y2="106" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+                      <rect x="184" y="80" width="16" height="34" rx="8" fill="#151C24" stroke="#FFB547" stroke-width="2.2" />
+                      <line x1="192" y1="88" x2="192" y2="106" stroke="#FFB547" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+
+                      <!-- Outer Helmet Shell -->
+                      <rect x="54" y="48" width="132" height="88" rx="41" fill="url(#botShell)" />
+                      <!-- Top Pearlescent Highlight -->
+                      <path d="M78 58C94 52 146 52 162 58" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="4.5" stroke-linecap="round" />
+                      <!-- Soft Chin Shadow -->
+                      <path d="M82 128C96 133 144 133 158 128" stroke="#475569" stroke-opacity="0.32" stroke-width="4" stroke-linecap="round" />
+
+                      <!-- Deep Glossy Visor -->
+                      <rect x="66" y="64" width="108" height="58" rx="28" fill="url(#botVisor)" stroke="#22D3EE" stroke-opacity="0.38" stroke-width="1.6" />
+                      <!-- Diagonal Visor Reflection -->
+                      <path d="M80 73C96 67 128 67 144 71" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="3.2" stroke-linecap="round" />
+
+                      <!-- Expressive Glossy Tracking Eyes (specular catchlight tracks pointer!) -->
+                      <circle class="dev-eye" cx="98" cy="93" r="12" fill="url(#eyeGlow)" filter="url(#botEyeBlur)" />
+                      <circle class="dev-eye" cx="142" cy="93" r="12" fill="url(#eyeGlow)" filter="url(#botEyeBlur)" />
+
+                      <!-- Minimal Happy Smile -->
+                      <path d="M111 110C115 114.5 125 114.5 129 110" stroke="#67E8F9" stroke-width="2.6" stroke-linecap="round" stroke-opacity="0.88" />
+                    </g>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modern 4-Column Footer Grid -->
+        <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
+          <div class="col-lg-4">
+            <a class="ad-logo ad-logo--footer mb-2" href="#top" aria-label="iamitstudio home">
+              <svg class="ad-logo-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="adFootGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38BDF8"/>
+                    <stop offset="52%" stop-color="#6366F1"/>
+                    <stop offset="100%" stop-color="#EC4899"/>
+                  </linearGradient>
+                </defs>
+                <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="#0B1120" stroke="url(#adFootGrad)" stroke-width="1.8"/>
+                <path d="M11 28L19.4 11.2C19.8 10.4 20.9 10.4 21.3 11.2L29 28" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14.5 22.6H25.2" stroke="url(#adFootGrad)" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="29" cy="12" r="2.6" fill="#FDBC1D"/>
+              </svg>
+              <span class="ad-logo-text">
+                <span class="ad-logo-main">iamit</span><span class="ad-logo-italic">studio</span><span class="ad-logo-dot">.</span>
+              </span>
+            </a>
+            <p class="small mb-3" style="max-width: 22rem;">
+              Frontend Studio &amp; Tech Creator Lab by Amit Suthar. Crafting fast, W3C-clean web builds for global clients plus 3D coding &amp; AI tips on @iamitstudio.
+            </p>
+            <div class="footer-socials d-flex flex-wrap gap-2">
+              <a href="https://www.linkedin.com/in/iamitsuthar" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+              <a href="https://www.instagram.com/iamitstudio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+              <a href="mailto:amitsuthar101@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+              <a href="tel:+919001101762" aria-label="Phone"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <h4>Navigation</h4>
+            <ul class="footer-links">
+              <li><a href="#hero">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <h4>Core Expertise</h4>
+            <ul class="footer-links">
+              <li><a href="#services">Frontend Engineering</a></li>
+              <li><a href="#services">Webflow &amp; WordPress</a></li>
+              <li><a href="#services">Shopify Storefronts</a></li>
+              <li><a href="#services">Backend, APIs &amp; AI</a></li>
+              <li><a href="#services">Speed &amp; W3C QA</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3">
+            <h4>Studio &amp; Local Time</h4>
+            <div class="footer-studio-box ft-studio-box">
+              <div class="ft-time-row">
+                <span class="ft-time-pill font-monospace">
+                  <span class="ft-live-dot" aria-hidden="true"></span>
+                  <span id="footerLocalTime">--:-- IST</span>
+                </span>
+                <span class="ft-region">India</span>
+              </div>
+              <p class="ft-studio-loc mb-3">
+                <i class="fa-solid fa-location-dot text-info me-2" aria-hidden="true"></i>Old Ginnani, Bikaner (Raj.)
+              </p>
+              <div class="ft-studio-links">
+                <a href="mailto:amitsuthar101@gmail.com" class="ft-studio-link fw-semibold">
+                  <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                  <span>amitsuthar101@gmail.com</span>
+                </a>
+                <a href="tel:+919001101762" class="ft-studio-link">
+                  <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                  <span>+91 9001101762</span>
+                </a>
+                <a href="tel:+919057532312" class="ft-studio-link">
+                  <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                  <span>+91 9057532312</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 pt-3 small footer-bottom-bar">
+          <span>&copy; 2026 iamitstudio &middot; Amit Suthar. All rights reserved.</span>
+          <div class="d-flex align-items-center gap-3">
+            <span>Crafted in Bikaner &middot; Worldwide Delivery</span>
+            <a href="#top" class="ft-top-link text-decoration-none fw-semibold">Top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Project Quick View Modal -->
+    <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content modal-adaptive">
+          <div class="modal-header">
+            <div>
+              <span class="small font-monospace text-info d-block" id="projectModalCategory"></span>
+              <h3 class="modal-title h5 mb-0" id="projectModalTitle"></h3>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <img id="projectModalImg" src="" alt="" class="img-fluid rounded-3 mb-3 border" style="width:100%;max-height:220px;object-fit:cover;" />
+            <p class="text-secondary mb-3" id="projectModalDesc"></p>
+            <div class="d-flex flex-wrap gap-2" id="projectModalStack"></div>
+          </div>
+          <div class="modal-footer">
+            <a
+              id="projectModalLink"
+              href="https://amitsutharbkn.github.io/iamitech/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-glow btn-glow-primary py-2 px-3"
+            >
+              Visit Live Portfolio <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thank You Popup Modal -->
+    <div class="modal fade" id="thankYouModal" tabindex="-1" aria-labelledby="thankYouModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content modal-adaptive ty-modal text-center">
+          <div class="modal-body py-4 px-4">
+            <div class="ty-icon" aria-hidden="true">
+              <i class="fa-solid fa-check"></i>
+            </div>
+            <span class="small font-monospace text-info d-block mb-1">Message Received</span>
+            <h3 class="h4 fw-bold mb-2" id="thankYouModalTitle">Thank You!</h3>
+            <p class="small text-secondary mb-4" id="thankYouModalText">
+              Thanks for reaching out to iamitstudio. We&rsquo;ve received your message and will reply shortly.
+            </p>
+            <button type="button" class="btn-glow btn-glow-primary py-2 px-4" data-bs-dismiss="modal">
+              Done <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle id="backTopCircle" cx="24" cy="24" r="22"></circle></svg>
+      <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+    <div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+      defer
+    ></script>
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
+

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather Studio | Amit Suthar</title>
+  <meta name="description" content="Real-time Weather Studio with 7-day forecast, hourly outlook, UV & wind telemetry, geolocation, and synced Dark/Light mode.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/weather.css">
+</head>
+<body>
+  <div class="wx-shell">
+    <header class="wx-topbar">
+      <div class="wx-brand">
+        <div class="wx-logo" aria-hidden="true">WX</div>
+        <div>
+          <h1>Weather Studio</h1>
+          <p>Live forecast &amp; telemetry &middot; Amits Design</p>
+        </div>
+      </div>
+
+      <div class="wx-actions">
+        <a class="wx-pill-btn wx-pill-btn--primary" href="../../index.html#projects">&larr; Back to Main Site</a>
+        <button type="button" class="wx-pill-btn" id="wxGeoBtn" title="Use my current location">My Location</button>
+        <button type="button" class="wx-pill-btn" id="wxUnitBtn" aria-label="Toggle Celsius or Fahrenheit">&deg;C</button>
+        <button type="button" class="wx-pill-btn" id="wxThemeBtn" aria-label="Toggle Dark and Light mode">
+          <span id="wxThemeLabel">Light Mode</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="wx-search-bar" aria-label="Search city weather">
+      <form class="wx-search-form" id="wxSearchForm">
+        <svg class="wx-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input
+          type="text"
+          class="wx-search-input"
+          id="wxSearchInput"
+          placeholder="Search any city (e.g. Bikaner, Tokyo, London)..."
+          aria-label="City name"
+        >
+        <button type="submit" class="wx-btn-search">Search</button>
+      </form>
+
+      <div class="wx-cities" role="group" aria-label="Quick city presets">
+        <button type="button" class="wx-city-chip is-active" data-city="Bikaner">Bikaner</button>
+        <button type="button" class="wx-city-chip" data-city="Jaipur">Jaipur</button>
+        <button type="button" class="wx-city-chip" data-city="New Delhi">New Delhi</button>
+        <button type="button" class="wx-city-chip" data-city="Mumbai">Mumbai</button>
+        <button type="button" class="wx-city-chip" data-city="London">London</button>
+        <button type="button" class="wx-city-chip" data-city="Tokyo">Tokyo</button>
+      </div>
+    </section>
+
+    <main class="wx-bento">
+      <!-- Hero Current Weather Card -->
+      <article class="wx-card wx-hero">
+        <div class="wx-hero-head">
+          <div>
+            <h2 class="wx-loc-name" id="wxLocName">Bikaner, Rajasthan, India</h2>
+            <p class="wx-loc-meta" id="wxLocMeta">Loading local time...</p>
+          </div>
+          <span class="wx-status-badge">
+            <span class="wx-status-dot" aria-hidden="true"></span>
+            <span id="wxSourceLabel">Live</span>
+          </span>
+        </div>
+
+        <div class="wx-hero-main">
+          <div>
+            <div class="wx-temp-wrap">
+              <span class="wx-temp" id="wxTemp">--</span>
+              <span class="wx-unit-sup" id="wxUnitSup">&deg;C</span>
+            </div>
+            <div class="wx-cond-text" id="wxCondText">Clear Sky</div>
+            <div class="wx-feels" id="wxFeels">Feels like --</div>
+          </div>
+          <div class="wx-hero-icon" id="wxHeroIcon" aria-hidden="true"></div>
+        </div>
+
+        <div class="wx-hero-foot">
+          <span id="wxHighLow">High -- &middot; Low --</span>
+          <span class="font-monospace" id="wxCoords">28.02&deg; N, 73.31&deg; E</span>
+        </div>
+      </article>
+
+      <!-- 6-Metric Bento Grid -->
+      <section class="wx-metrics-grid" aria-label="Atmospheric telemetry">
+        <div class="wx-metric">
+          <span class="wx-metric-lbl">Humidity</span>
+          <span class="wx-metric-val" id="wxHumidity">--%</span>
+          <span class="wx-metric-sub" id="wxHumiditySub">--</span>
+        </div>
+        <div class="wx-metric">
+          <span class="wx-metric-lbl">Wind</span>
+          <span class="wx-metric-val" id="wxWind">-- km/h</span>
+          <span class="wx-metric-sub" id="wxWindSub">--</span>
+        </div>
+        <div class="wx-metric">
+          <span class="wx-metric-lbl">UV Index</span>
+          <span class="wx-metric-val" id="wxUv">--</span>
+          <span class="wx-metric-sub" id="wxUvSub">--</span>
+        </div>
+        <div class="wx-metric">
+          <span class="wx-metric-lbl">Pressure</span>
+          <span class="wx-metric-val" id="wxPressure">-- hPa</span>
+          <span class="wx-metric-sub">Surface level</span>
+        </div>
+        <div class="wx-metric">
+          <span class="wx-metric-lbl">Rain Chance</span>
+          <span class="wx-metric-val" id="wxRainChance">--%</span>
+          <span class="wx-metric-sub">Today max</span>
+        </div>
+        <div class="wx-metric">
+          <span class="wx-metric-lbl">Sunrise</span>
+          <span class="wx-metric-val" id="wxSun">--</span>
+          <span class="wx-metric-sub" id="wxSunSub">Sunset --</span>
+        </div>
+      </section>
+
+      <!-- Hourly Forecast -->
+      <section class="wx-card wx-span-2" aria-label="Hourly forecast">
+        <div class="wx-card-head">
+          <h3 class="wx-card-title">Next 14 Hours</h3>
+          <span class="wx-metric-sub">Temperature &amp; precipitation %</span>
+        </div>
+        <div class="wx-hourly-strip" id="wxHourlyStrip"></div>
+      </section>
+
+      <!-- 7-Day Forecast -->
+      <section class="wx-card wx-span-2" aria-label="7-day forecast">
+        <div class="wx-card-head">
+          <h3 class="wx-card-title">7-Day Outlook</h3>
+          <span class="wx-metric-sub">Daily min / max range</span>
+        </div>
+        <div class="wx-daily-list" id="wxDailyList"></div>
+      </section>
+    </main>
+
+    <footer class="wx-footer">
+      Built by <strong>Amit Suthar</strong> &middot; Powered by Open-Meteo (zero API key, 100% browser-side)
+    </footer>
+  </div>
+
+  <script src="js/weather.js"></script>
+</body>
+</html>

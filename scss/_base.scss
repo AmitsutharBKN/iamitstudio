@@ -1,0 +1,183 @@
+@use 'variables' as *;
+
+:root {
+  --font-display: #{$font-display};
+  --font-sans: #{$font-sans};
+  --font-mono: #{$font-mono};
+  --bg-base: #{$bg-base};
+  --bg-elevated: #{$bg-elevated};
+  --bg-card: #{$bg-card};
+  --nav-bg: rgba(7, 11, 20, 0.55);
+  --nav-bg-scrolled: rgba(7, 11, 20, 0.9);
+  --ink-primary: #{$ink-primary};
+  --ink-secondary: #{$ink-secondary};
+  --ink-muted: #{$ink-muted};
+  --border-subtle: #{$border-subtle};
+  --border-bright: #{$border-bright};
+  --accent-cyan: #{$accent-cyan};
+  --accent-indigo: #{$accent-indigo};
+  --accent-emerald: #{$accent-emerald};
+  --chip-bg: rgba(255, 255, 255, 0.04);
+  --footer-bg: #04070E;
+}
+
+html[data-theme-mode="light"] {
+  --bg-base: #F8FAFC;
+  --bg-elevated: #EFF4FA;
+  --bg-card: rgba(255, 255, 255, 0.9);
+  --nav-bg: rgba(248, 250, 252, 0.72);
+  --nav-bg-scrolled: rgba(255, 255, 255, 0.95);
+  --ink-primary: #0F172A;
+  --ink-secondary: #334155;
+  --ink-muted: #475569;
+  --border-subtle: rgba(15, 23, 42, 0.11);
+  --border-bright: rgba(37, 99, 235, 0.42);
+  --accent-cyan: #0284C7;
+  --accent-indigo: #4F46E5;
+  --accent-emerald: #059669;
+  --chip-bg: rgba(15, 23, 42, 0.05);
+  --footer-bg: #0F172A;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.25rem;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--ink-primary);
+  background-color: var(--bg-base);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+}
+
+a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+  transition: color 0.22s $ease-out-expo;
+
+  &:hover {
+    color: var(--accent-indigo);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 2000;
+  padding: 0.65rem 1.15rem;
+  background: var(--accent-cyan);
+  color: #fff;
+  font-weight: 700;
+  border-radius: $radius-sm;
+
+  &:focus {
+    left: 0.75rem;
+  }
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-indigo), var(--accent-emerald));
+  z-index: 1100;
+  transition: width 0.08s linear;
+}
+
+.section-pad {
+  padding: 5.25rem 0;
+
+  @media (min-width: 992px) {
+    padding: 6.5rem 0;
+  }
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-cyan);
+  margin-bottom: 0.75rem;
+
+  &::before {
+    content: '';
+    width: 1.5rem;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-indigo));
+    border-radius: 2px;
+  }
+}
+
+.section-title {
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  margin-bottom: 0.85rem;
+}
+
+.gradient-text {
+  background: linear-gradient(120deg, var(--accent-cyan) 15%, var(--accent-indigo) 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-subtitle {
+  color: var(--ink-muted);
+  max-width: 40rem;
+  margin-bottom: 0;
+  font-size: 1.04rem;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px) scale(0.98);
+  transition: opacity 0.75s $ease-out-expo, transform 0.75s $ease-out-expo;
+
+  &.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

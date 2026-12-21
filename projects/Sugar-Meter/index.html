@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood Sugar Converter | Amit Suthar</title>
+<meta name="description" content="Convert blood glucose between mg/dL and mmol/L and see the colour level for before-meal and after-meal readings.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/sugar-meter.css">
+<style>/* demo page host – synced with portfolio Dark & Light mode */
+  html { background: #070B14; color: #F8FAFC; transition: background-color .3s ease, color .3s ease; }
+  html[data-theme-mode="light"] { background: #F8FAFC; color: #0F172A; }
+  body { margin: 0; font-family: "Plus Jakarta Sans", "Segoe UI", Roboto, sans-serif; background: transparent; color: inherit; }
+</style>
+</head>
+<body>
+
+<main>
+  <!-- ===== Blood Sugar Converter (plugin block: copy from here) ===== -->
+  <section class="gm" data-gm data-level="green" data-meal="before" aria-labelledby="gm-title">
+    <div class="gm__topbar">
+      <a class="gm__back" href="../../index.html">&larr; Back to Main Site</a>
+      <button type="button" class="gm__theme-btn" id="gmThemeBtn" aria-label="Toggle dark and light theme">
+        <span id="gmThemeIcon" aria-hidden="true">&#9728;&#65039;</span>
+        <span id="gmThemeLabel">Light Mode</span>
+      </button>
+    </div>
+    <div class="gm__head">
+      <h2 class="gm__title" id="gm-title">Blood Sugar Converter</h2>
+      <p class="gm__intro">Enter a blood glucose reading to convert it between mg/dL and mmol/L. The screen colour shows which of the 5 levels it falls in.</p>
+    </div>
+
+    <div class="gm__grid">
+      <!-- Standalone live LCD meter display (no product photo) -->
+      <div class="gm__device" aria-hidden="true">
+        <div class="gm__screen">
+          <div class="gm__lcd">
+            <div class="gm__scale">
+              <span class="gm__scale-h">H</span>
+              <span class="gm__seg gm__seg--red"></span>
+              <span class="gm__seg gm__seg--pink"></span>
+              <span class="gm__seg gm__seg--orange"></span>
+              <span class="gm__seg-gap"></span>
+              <span class="gm__seg gm__seg--blue"></span>
+              <span class="gm__scale-l">L</span>
+            </div>
+
+            <div class="gm__main">
+              <div class="gm__date" data-gm-date>25.Oct 11:51</div>
+              <svg class="gm__smile" viewBox="0 0 64 44" focusable="false">
+                <ellipse cx="16" cy="9" rx="3.5" ry="6"/>
+                <ellipse cx="48" cy="9" rx="3.5" ry="6"/>
+                <path d="M4 26c8 14 48 14 56 0" fill="none" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+              <div class="gm__unit" data-gm-screen-unit>mg/dL</div>
+              <div class="gm__value" data-gm-screen-value>100</div>
+            </div>
+
+            <div class="gm__side">
+              <span class="gm__icon gm__icon--meal">
+                <svg viewBox="0 0 24 28" focusable="false"><path d="M3 1v9a3 3 0 0 0 2 2.8V27h3V12.8A3 3 0 0 0 10 10V1H8.5v8h-1V1h-2v8h-1V1zM15 1c3.5 0 6 3.5 6 9 0 3-1.4 4.8-3 5.5V27h-3z"/></svg>
+              </span>
+              <span class="gm__icon">
+                <svg viewBox="0 0 26 24" focusable="false"><path d="M1 1h2.5v20H25v2.5H1z"/><path d="M6 13h3v7H6zM11 8h3v12h-3zM16 11h3v9h-3zM21 5h3v15h-3z"/></svg>
+              </span>
+              <span class="gm__icon gm__icon--m">M</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Converter form -->
+      <form class="gm__form" action="#" novalidate>
+        <fieldset class="gm__field">
+          <legend class="gm__label">I have a reading in</legend>
+          <div class="gm__toggle">
+            <input type="radio" id="gm-unit-mg" name="gm-unit" value="mg" checked>
+            <label for="gm-unit-mg">mg/dL</label>
+            <input type="radio" id="gm-unit-mmol" name="gm-unit" value="mmol">
+            <label for="gm-unit-mmol">mmol/L</label>
+          </div>
+        </fieldset>
+
+        <div class="gm__field">
+          <label class="gm__label" for="gm-value">Blood glucose value</label>
+          <div class="gm__input-wrap">
+            <input class="gm__input" type="number" id="gm-value" name="gm-value" value="100" min="0" step="any" inputmode="decimal" autocomplete="off" data-gm-value>
+            <span class="gm__input-unit" data-gm-input-unit>mg/dL</span>
+          </div>
+        </div>
+
+        <fieldset class="gm__field">
+          <legend class="gm__label">When was it taken?</legend>
+          <div class="gm__toggle">
+            <input type="radio" id="gm-meal-before" name="gm-meal" value="before" checked>
+            <label for="gm-meal-before">Before meal</label>
+            <input type="radio" id="gm-meal-after" name="gm-meal" value="after">
+            <label for="gm-meal-after">After meal</label>
+          </div>
+        </fieldset>
+
+        <div class="gm__result" aria-live="polite">
+          <p class="gm__result-label">Converted value</p>
+          <p class="gm__result-value"><strong data-gm-out>5.6</strong> <span data-gm-out-unit>mmol/L</span></p>
+          <p class="gm__badge"><span class="gm__dot"></span><span data-gm-level>Green &middot; Normal</span></p>
+          <p class="gm__range" data-gm-range>Before-meal range 80 – 109 mg/dL (4.4 – 6.0 mmol/L)</p>
+        </div>
+      </form>
+    </div>
+
+    <!-- Level reference table -->
+    <div class="gm__table-wrap">
+      <table class="gm__table">
+        <caption>Blood glucose level and screen colour (5 levels)</caption>
+        <thead>
+          <tr>
+            <th scope="col" colspan="2">Blood glucose level</th>
+            <th scope="col" data-col="blue">Low</th>
+            <th scope="col" data-col="green">Normal</th>
+            <th scope="col" data-col="orange">Middle</th>
+            <th scope="col" data-col="pink">Elevated</th>
+            <th scope="col" data-col="red">High</th>
+          </tr>
+          <tr class="gm__swatches">
+            <td colspan="2">Screen colour</td>
+            <td data-col="blue"><span class="gm__sw gm__sw--blue">Blue</span></td>
+            <td data-col="green"><span class="gm__sw gm__sw--green">Green</span></td>
+            <td data-col="orange"><span class="gm__sw gm__sw--orange">Orange</span></td>
+            <td data-col="pink"><span class="gm__sw gm__sw--pink">Pink</span></td>
+            <td data-col="red"><span class="gm__sw gm__sw--red">Red</span></td>
+          </tr>
+        </thead>
+        <tbody class="gm__rows gm__rows--before">
+          <tr>
+            <th scope="row" rowspan="2">Before meal</th>
+            <th scope="row">mg/dL</th>
+            <td data-col="blue">20 – 79</td><td data-col="green">80 – 109</td><td data-col="orange">110 – 129</td><td data-col="pink">130 – 159</td><td data-col="red">160 – 600</td>
+          </tr>
+          <tr>
+            <th scope="row">mmol/L</th>
+            <td data-col="blue">1.1 – 4.3</td><td data-col="green">4.4 – 6.0</td><td data-col="orange">6.1 – 7.1</td><td data-col="pink">7.2 – 8.8</td><td data-col="red">8.9 – 33.3</td>
+          </tr>
+        </tbody>
+        <tbody class="gm__rows gm__rows--after">
+          <tr>
+            <th scope="row" rowspan="2">After meal</th>
+            <th scope="row">mg/dL</th>
+            <td data-col="blue">20 – 79</td><td data-col="green">80 – 139</td><td data-col="orange">140 – 179</td><td data-col="pink">180 – 219</td><td data-col="red">220 – 600</td>
+          </tr>
+          <tr>
+            <th scope="row">mmol/L</th>
+            <td data-col="blue">1.1 – 4.3</td><td data-col="green">4.4 – 7.7</td><td data-col="orange">7.8 – 9.9</td><td data-col="pink">10.0 – 12.1</td><td data-col="red">12.2 – 33.3</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="gm__note">Conversion: 1 mmol/L = 18 mg/dL. Levels are factory reference values only and are not medical advice. Readings below 50 mg/dL (2.7 mmol/L) flash on screen. Follow the targets set by your physician.</p>
+  </section>
+  <!-- ===== /Blood Sugar Converter ===== -->
+</main>
+
+<script src="js/sugar-meter.js"></script>
+<script>
+  (function () {
+    const root = document.documentElement;
+    const btn = document.getElementById('gmThemeBtn');
+    const icon = document.getElementById('gmThemeIcon');
+    const label = document.getElementById('gmThemeLabel');
+    const KEY = 'amit-portfolio-mode';
+
+    const applyMode = (mode) => {
+      const next = mode === 'light' ? 'light' : 'dark';
+      root.setAttribute('data-theme-mode', next);
+      if (icon) icon.textContent = next === 'dark' ? '☀️' : '🌙';
+      if (label) label.textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+      try { localStorage.setItem(KEY, next); } catch {}
+    };
+
+    let saved = 'dark';
+    try { saved = localStorage.getItem(KEY) || 'dark'; } catch {}
+    applyMode(saved);
+
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const cur = root.getAttribute('data-theme-mode') === 'light' ? 'light' : 'dark';
+        applyMode(cur === 'dark' ? 'light' : 'dark');
+      });
+    }
+  })();
+</script>
+</body>
+</html>
