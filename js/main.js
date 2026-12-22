@@ -340,13 +340,55 @@
     sections.forEach((s) => spyObs.observe(s));
   }
 
-  navLinks.forEach((link) => {
-    link.addEventListener('click', () => {
-      if (navCollapseEl && navCollapseEl.classList.contains('show') && window.bootstrap) {
-        window.bootstrap.Collapse.getOrCreateInstance(navCollapseEl).hide();
+  // Mobile Slide-In Sidebar Drawer
+  const mobileNavToggle = document.getElementById('mobileNavToggle');
+  const mobileNavClose = document.getElementById('mobileNavClose');
+  const navDrawerBackdrop = document.getElementById('navDrawerBackdrop');
+
+  const closeNavDrawer = () => {
+    if (!navCollapseEl) return;
+    navCollapseEl.classList.remove('is-open');
+    if (navDrawerBackdrop) navDrawerBackdrop.classList.remove('is-open');
+    document.body.classList.remove('nav-drawer-open');
+    if (mobileNavToggle) mobileNavToggle.setAttribute('aria-expanded', 'false');
+  };
+
+  const openNavDrawer = () => {
+    if (!navCollapseEl) return;
+    navCollapseEl.classList.add('is-open');
+    if (navDrawerBackdrop) navDrawerBackdrop.classList.add('is-open');
+    document.body.classList.add('nav-drawer-open');
+    if (mobileNavToggle) mobileNavToggle.setAttribute('aria-expanded', 'true');
+  };
+
+  if (mobileNavToggle) {
+    mobileNavToggle.addEventListener('click', () => {
+      if (navCollapseEl && navCollapseEl.classList.contains('is-open')) {
+        closeNavDrawer();
+      } else {
+        openNavDrawer();
       }
     });
+  }
+  if (mobileNavClose) mobileNavClose.addEventListener('click', closeNavDrawer);
+  if (navDrawerBackdrop) navDrawerBackdrop.addEventListener('click', closeNavDrawer);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navCollapseEl && navCollapseEl.classList.contains('is-open')) {
+      closeNavDrawer();
+    }
   });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 992) closeNavDrawer();
+  });
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', closeNavDrawer);
+  });
+  if (navCollapseEl) {
+    navCollapseEl.querySelectorAll('.nav-drawer-actions a[href^="#"]').forEach((cta) => {
+      cta.addEventListener('click', closeNavDrawer);
+    });
+  }
 
   // 11. Animated counters
   const counterEls = document.querySelectorAll('[data-count]');

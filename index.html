@@ -201,15 +201,27 @@
           <button
             class="navbar-toggler"
             type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarNav"
+            id="mobileNavToggle"
             aria-controls="navbarNav"
             aria-expanded="false"
-            aria-label="Toggle navigation"
+            aria-label="Open navigation menu"
           >
             <i class="fa-solid fa-bars" aria-hidden="true"></i>
           </button>
-          <div class="collapse navbar-collapse" id="navbarNav">
+          <div class="navbar-collapse nav-drawer" id="navbarNav">
+            <div class="nav-drawer-head d-lg-none">
+              <span class="ad-logo-text">
+                <span class="ad-logo-main">iamit</span><span class="ad-logo-italic">studio</span><span class="ad-logo-dot">.</span>
+              </span>
+              <button
+                type="button"
+                class="nav-drawer-close"
+                id="mobileNavClose"
+                aria-label="Close navigation menu"
+              >
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
             <ul class="navbar-nav mx-auto gap-lg-1 my-3 my-lg-0">
               <li class="nav-item"><a class="nav-link active" href="#hero">Home</a></li>
               <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
@@ -218,7 +230,7 @@
               <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
               <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
             </ul>
-            <div class="d-flex align-items-center gap-2 flex-wrap">
+            <div class="nav-drawer-actions d-flex align-items-center gap-2 flex-wrap">
               <button
                 type="button"
                 class="mode-toggle-btn"
@@ -235,6 +247,7 @@
           </div>
         </div>
       </nav>
+      <div class="nav-drawer-backdrop" id="navDrawerBackdrop" aria-hidden="true"></div>
     </header>
 
     <main id="main-content">
