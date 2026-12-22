@@ -2983,6 +2983,15 @@ body {
     padding: 0.7rem 0;
   }
 
+  body.nav-drawer-open header.fixed-top {
+    z-index: 1045;
+  }
+
+  body.nav-drawer-open .site-nav {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
   .nav-drawer-backdrop {
     display: block;
     position: fixed;
@@ -3008,7 +3017,7 @@ body {
     top: 0;
     right: 0;
     bottom: 0;
-    z-index: 1045;
+    z-index: 1050;
     width: min(300px, 82vw);
     height: 100vh;
     height: 100dvh;
@@ -3016,11 +3025,9 @@ body {
     flex-direction: column;
     align-items: stretch;
     padding: 1.15rem 1.2rem 1.5rem;
-    background: rgba(8, 15, 20, 0.98);
+    background: #080F14;
     border-left: 1px solid rgba(34, 211, 238, 0.24);
     box-shadow: -20px 0 48px rgba(0, 0, 0, 0.55);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
     overflow-y: auto;
     transform: translateX(100%);
     visibility: hidden;
