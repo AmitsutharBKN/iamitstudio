@@ -23,11 +23,13 @@
   // 1. Dark / Light Mode Toggle (persisted in localStorage)
   const modeBtn = document.getElementById('themeModeBtn');
   const modeIcon = document.getElementById('themeModeIcon');
+  const extraModeBtns = document.querySelectorAll('[data-theme-toggle]');
+  const extraModeIcons = document.querySelectorAll('[data-theme-icon]');
   const applyMode = (mode) => {
     document.documentElement.setAttribute('data-theme-mode', mode);
-    if (modeIcon) {
-      modeIcon.className = mode === 'light' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
-    }
+    const iconCls = mode === 'light' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+    if (modeIcon) modeIcon.className = iconCls;
+    extraModeIcons.forEach((icon) => { icon.className = iconCls; });
     try { localStorage.setItem('amit-portfolio-mode', mode); } catch {}
   };
 
@@ -35,12 +37,13 @@
   try { savedMode = localStorage.getItem('amit-portfolio-mode') || 'dark'; } catch {}
   applyMode(savedMode);
 
-  if (modeBtn) {
-    modeBtn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme-mode') || 'dark';
-      applyMode(current === 'dark' ? 'light' : 'dark');
-    });
-  }
+  const handleModeToggle = () => {
+    const current = document.documentElement.getAttribute('data-theme-mode') || 'dark';
+    applyMode(current === 'dark' ? 'light' : 'dark');
+  };
+
+  if (modeBtn) modeBtn.addEventListener('click', handleModeToggle);
+  extraModeBtns.forEach((btn) => btn.addEventListener('click', handleModeToggle));
 
   // 2. Custom Lerped Cursor (Desktop Pointer Only)
   const cursorDot = document.getElementById('cursorDot');
