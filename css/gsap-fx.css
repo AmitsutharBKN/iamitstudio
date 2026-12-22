@@ -3206,9 +3206,15 @@ body {
     margin-bottom: 0 !important;
   }
 
+  #hero .reveal,
+  #hero .hero-title,
+  #hero .hero-kicker {
+    transform: none !important;
+  }
+
   #hero .status-pill.status-pill--live {
     max-width: 100%;
-    margin-bottom: 0.6rem !important;
+    margin-bottom: 1rem !important;
     padding: 0.42rem 0.9rem !important;
     font-size: 0.76rem;
     white-space: normal;
@@ -3216,9 +3222,10 @@ body {
 
   #hero .hero-title {
     font-size: clamp(1.9rem, 8.2vw, 2.45rem);
-    line-height: 1.12 !important;
-    margin-top: 0.4rem !important;
-    margin-bottom: 0.9rem !important;
+    line-height: 1.14 !important;
+    margin-top: 0 !important;
+    margin-bottom: 1rem !important;
+    padding-bottom: 0 !important;
   }
 
   .fm-word {
@@ -3228,14 +3235,16 @@ body {
 
   #hero .hero-kicker {
     font-size: 0.98rem;
+    line-height: 1.45;
     margin-top: 0 !important;
-    margin-bottom: 0.75rem !important;
+    margin-bottom: 0.9rem !important;
+    min-height: 1.45em;
   }
 
   #hero .hero-lead {
     font-size: 0.94rem;
     line-height: 1.55;
-    margin-bottom: 1.15rem !important;
+    margin-bottom: 1.25rem !important;
   }
 
   #hero .d-flex.flex-wrap.gap-3 {
