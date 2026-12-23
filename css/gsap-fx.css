@@ -2261,23 +2261,23 @@ html[data-theme-mode="light"] .ab-creator-box {
 
 .pj-media {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #080F14;
   border-bottom: 1px solid var(--border-subtle);
 }
 
-/* Organic Masonry Height Rhythm */
+/* Compact Organic Masonry Height Rhythm */
 .pj-masonry .project-col:nth-child(3n+1) .pj-media {
-  aspect-ratio: 4 / 3.45;
+  aspect-ratio: 16 / 10.6;
 }
 
 .pj-masonry .project-col:nth-child(3n+2) .pj-media {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9.2;
 }
 
 .pj-masonry .project-col:nth-child(3n) .pj-media {
-  aspect-ratio: 4 / 3.1;
+  aspect-ratio: 16 / 10;
 }
 
 .pj-card--cta {
