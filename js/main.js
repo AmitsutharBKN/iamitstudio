@@ -467,9 +467,17 @@
           modalImg.alt = btn.dataset.title || 'Project preview';
         }
         if (modalLink) {
-          modalLink.href = btn.dataset.liveUrl || 'https://amitsutharbkn.github.io/iamitech/';
-          const label = btn.dataset.liveLabel || 'Visit Live Portfolio';
-          modalLink.innerHTML = `${label} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>`;
+          const cardLiveAnchor = btn.closest('.pj-overlay')?.querySelector('a[href^="http"]');
+          const liveUrl = btn.dataset.liveUrl || (cardLiveAnchor ? cardLiveAnchor.getAttribute('href') : '');
+          if (liveUrl) {
+            modalLink.href = liveUrl;
+            modalLink.classList.remove('d-none');
+            const label = btn.dataset.liveLabel || 'Visit Live Site';
+            modalLink.innerHTML = `${label} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>`;
+          } else {
+            modalLink.href = '#';
+            modalLink.classList.add('d-none');
+          }
         }
         modalStack.innerHTML = '';
         (btn.dataset.stack || '').split(',').forEach((tech) => {
