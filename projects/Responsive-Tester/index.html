@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Responsive QA Tester — amitsdesign</title>
+    <meta
+      name="description"
+      content="LT Browser-style multi-device Responsive QA Tester by amitsdesign. Preview websites side-by-side across Desktop, Laptop, Tablet, and Mobile breakpoints."
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Top Header Bar -->
+      <header class="topbar">
+        <div class="brand-group">
+          <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#14171A" />
+            <rect x="10" y="14" width="32" height="24" rx="4" stroke="#F5F6F8" stroke-width="3.5" />
+            <line x1="18" y1="45" x2="34" y2="45" stroke="#F5F6F8" stroke-width="3.5" stroke-linecap="round" />
+            <rect x="37" y="25" width="17" height="25" rx="3.5" fill="#14171A" stroke="#E05D2E" stroke-width="3.5" />
+            <circle cx="45.5" cy="44.5" r="1.8" fill="#E05D2E" />
+          </svg>
+          <div class="brand-text">
+            <h1 class="brand-title">amits<span class="accent">design</span></h1>
+            <span class="brand-sub">Responsive QA</span>
+          </div>
+        </div>
+
+        <form class="url-form" id="urlForm" role="search" aria-label="Load website URL">
+          <label class="sr-only" for="urlInput">Website or localhost URL</label>
+          <span class="url-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+          </span>
+          <input
+            type="text"
+            id="urlInput"
+            class="url-input"
+            placeholder="Enter website URL or localhost:3000 (blank = Demo)"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="submit" class="btn btn-primary">Load</button>
+        </form>
+
+        <div class="top-actions">
+          <button type="button" class="btn" id="demoBtn" title="Load built-in demo page">
+            <span class="btn-label-hide-sm">Demo</span>
+          </button>
+          <button
+            type="button"
+            class="btn btn-icon"
+            id="rotateAllBtn"
+            title="Rotate all viewports (Portrait / Landscape)"
+            aria-label="Rotate all viewports between portrait and landscape"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <polyline points="21 3 21 9 15 9" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="btn btn-icon"
+            id="reloadAllBtn"
+            title="Reload all frames"
+            aria-label="Reload all device frames"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10" />
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="btn btn-icon"
+            id="themeBtn"
+            aria-label="Toggle dark and light theme"
+            aria-pressed="false"
+            title="Switch to Dark mode"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" id="themeIcon" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Breakpoints & QA Controls Toolbar -->
+      <nav class="qa-toolbar" aria-label="QA breakpoint presets and viewport controls">
+        <div class="presets-wrap">
+          <span class="toolbar-label">Presets</span>
+          <div class="presets-strip" id="presetsStrip" role="group" aria-label="Quick QA breakpoint widths"></div>
+        </div>
+
+        <div class="qa-controls-right">
+          <form class="custom-size-form" id="customSizeForm" aria-label="Set custom viewport size">
+            <label class="sr-only" for="customWidth">Custom width in pixels</label>
+            <input type="number" id="customWidth" class="dim-input" min="240" max="3840" value="1440" />
+            <span class="dim-x" aria-hidden="true">×</span>
+            <label class="sr-only" for="customHeight">Custom height in pixels</label>
+            <input type="number" id="customHeight" class="dim-input" min="240" max="3840" value="900" />
+            <button type="submit" class="btn" title="Apply custom width and height to selected frame">Set</button>
+          </form>
+
+          <div class="zoom-group" role="group" aria-label="Zoom controls">
+            <button type="button" class="btn btn-icon" id="zoomOutBtn" aria-label="Zoom out" title="Zoom out">−</button>
+            <label class="sr-only" for="zoomSelect">Zoom level</label>
+            <select id="zoomSelect" class="zoom-select" aria-label="Select zoom level">
+              <option value="fit" selected>Fit</option>
+              <option value="0.5">50%</option>
+              <option value="0.6">60%</option>
+              <option value="0.75">75%</option>
+              <option value="0.85">85%</option>
+              <option value="1">100%</option>
+            </select>
+            <button type="button" class="btn btn-icon" id="zoomInBtn" aria-label="Zoom in" title="Zoom in">+</button>
+          </div>
+
+          <button type="button" class="btn" id="addDeviceBtn" aria-haspopup="dialog" aria-controls="addModal">
+            + Add Device
+          </button>
+        </div>
+      </nav>
+
+      <!-- Graceful External Frame Notice -->
+      <div class="notice-banner" id="noticeBanner" role="status" hidden>
+        <div class="notice-text">
+          <strong id="noticeUrlText">External preview active</strong>
+          <span>— If a frame appears blank, that site blocks iframes via <code>X-Frame-Options</code> / CSP.</span>
+        </div>
+        <div class="notice-actions">
+          <a class="notice-link" id="noticeOpenLink" href="./demo.html" target="_blank" rel="noopener noreferrer">Open in new tab</a>
+          <button type="button" class="btn" id="noticeDemoBtn">Use Demo Page</button>
+          <button type="button" class="btn btn-icon btn-sm" id="noticeDismissBtn" aria-label="Dismiss notice">×</button>
+        </div>
+      </div>
+
+      <!-- Multi-Device Preview Workspace -->
+      <main class="workspace" id="workspace" aria-label="Side-by-side responsive preview canvas">
+        <div class="stage-row" id="stageRow"></div>
+      </main>
+
+      <!-- Compact Status Bar -->
+      <footer class="statusbar">
+        <div class="status-left">
+          <span class="status-target">Active Frame: <strong id="targetLabel">Desktop (1440 × 900px)</strong></span>
+          <span id="frameCount">4 frames</span>
+        </div>
+        <div class="status-right">
+          <span>Scale: <strong id="zoomReadout">Fit</strong></span>
+          <span>Click any frame header to target presets</span>
+        </div>
+      </footer>
+
+      <div class="sr-only" id="statusLive" aria-live="polite"></div>
+    </div>
+
+    <!-- Add Device Dialog -->
+    <div class="modal-backdrop" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle" hidden>
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 id="addModalTitle">Add Device Frame</h2>
+          <button type="button" class="btn btn-icon btn-sm" id="closeModalBtn" aria-label="Close dialog">×</button>
+        </div>
+
+        <div class="preset-device-list" id="presetDeviceList"></div>
+
+        <form id="addCustomForm">
+          <div class="modal-custom-row">
+            <div class="field">
+              <label for="newDeviceName">Label</label>
+              <input type="text" id="newDeviceName" placeholder="e.g. Pixel 9" maxlength="24" />
+            </div>
+            <div class="field">
+              <label for="newDeviceWidth">Width (px)</label>
+              <input type="number" id="newDeviceWidth" min="240" max="3840" value="412" />
+            </div>
+            <div class="field">
+              <label for="newDeviceHeight">Height (px)</label>
+              <input type="number" id="newDeviceHeight" min="240" max="3840" value="915" />
+            </div>
+          </div>
+          <div class="modal-foot">
+            <button type="button" class="btn" id="cancelModalBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary">Add Frame</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

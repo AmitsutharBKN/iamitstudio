@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>amitsdesign — Built-in Responsive Demo Page</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --surface: #f4f5f7;
+        --border: #dfe3e8;
+        --text: #14171a;
+        --muted: #545b63;
+        --orange: #e05d2e;
+        --orange-dark: #c44a1f;
+        --dark: #14171a;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #111315;
+          --surface: #1b1f24;
+          --border: #2b3036;
+          --text: #f3f4f6;
+          --muted: #a6adb6;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+        overflow-x: hidden;
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 clamp(16px, 4vw, 40px);
+      }
+
+      .bp-bar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--dark);
+        color: #fff;
+        font-size: 12px;
+        padding: 8px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .bp-pill {
+        background: var(--orange);
+        color: #fff;
+        font-weight: 700;
+        padding: 2px 9px;
+        border-radius: 999px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .brand {
+        font-weight: 900;
+        font-size: 18px;
+        letter-spacing: -0.02em;
+      }
+
+      .brand span {
+        color: var(--orange);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        list-style: none;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      .nav-cta {
+        display: inline-block;
+        background: var(--orange);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 13px;
+        padding: 9px 16px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+
+      .hero {
+        padding: clamp(32px, 6vw, 72px) 0;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: clamp(24px, 4vw, 48px);
+        align-items: center;
+      }
+
+      .eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--orange);
+        margin-bottom: 12px;
+      }
+
+      h1 {
+        font-size: clamp(28px, 5vw, 52px);
+        line-height: 1.06;
+        letter-spacing: -0.03em;
+        font-weight: 900;
+        margin-bottom: 16px;
+      }
+
+      .lead {
+        font-size: clamp(15px, 1.8vw, 18px);
+        color: var(--muted);
+        max-width: 540px;
+        margin-bottom: 24px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .btn-primary {
+        background: var(--orange);
+        color: #fff;
+        padding: 12px 22px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 14px;
+        border: 0;
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: var(--text);
+        padding: 12px 22px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 14px;
+        border: 1px solid var(--border);
+      }
+
+      .hero-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 24px;
+      }
+
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .metric {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+      }
+
+      .metric strong {
+        display: block;
+        font-size: clamp(22px, 3vw, 28px);
+        font-weight: 900;
+        letter-spacing: -0.02em;
+      }
+
+      .metric span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .section {
+        padding: clamp(28px, 5vw, 56px) 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .section h2 {
+        font-size: clamp(22px, 3.2vw, 32px);
+        letter-spacing: -0.02em;
+        margin-bottom: 8px;
+      }
+
+      .section-sub {
+        color: var(--muted);
+        font-size: 15px;
+        margin-bottom: 24px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+      }
+
+      .card-num {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--orange);
+        margin-bottom: 8px;
+        display: block;
+      }
+
+      .card h3 {
+        font-size: 17px;
+        margin-bottom: 6px;
+      }
+
+      .card p {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .footer {
+        background: var(--dark);
+        color: #f3f4f6;
+        padding: 28px 0;
+        margin-top: 24px;
+        font-size: 13px;
+      }
+
+      .footer-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      @media (max-width: 991px) {
+        .nav-links {
+          display: none;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .grid-3 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 575px) {
+        .grid-3,
+        .metric-grid {
+          grid-template-columns: 1fr;
+        }
+        .nav-cta {
+          padding: 7px 12px;
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bp-bar">
+      <span>Built-in QA Demo Page</span>
+      <span class="bp-pill" id="bpReadout">0 × 0px</span>
+    </div>
+
+    <div class="wrap">
+      <header class="nav">
+        <div class="brand">amits<span>design</span></div>
+        <ul class="nav-links" aria-label="Demo navigation">
+          <li>Services</li>
+          <li>Case Studies</li>
+          <li>Process</li>
+          <li>Contact</li>
+        </ul>
+        <span class="nav-cta">Start Project</span>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div>
+            <p class="eyebrow">Live Breakpoint Sandbox</p>
+            <h1>Ship responsive UI with zero layout surprises.</h1>
+            <p class="lead">
+              Resize, rotate, or switch breakpoint presets above to watch typography, navigation, and multi-column grids adapt cleanly across every screen width.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn-primary">View Services</button>
+              <button type="button" class="btn-outline">Test Mobile Flow</button>
+            </div>
+          </div>
+
+          <div class="hero-card" aria-label="Sample metrics">
+            <div class="metric-grid">
+              <div class="metric"><strong>99%</strong><span>Layout Stability</span></div>
+              <div class="metric"><strong>15</strong><span>QA Presets</span></div>
+              <div class="metric"><strong>4×</strong><span>Device Views</span></div>
+              <div class="metric"><strong>AA</strong><span>Contrast Target</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Responsive Grid Stress Test</h2>
+          <p class="section-sub">3 columns on desktop, 2 columns on tablet (≤ 991px), and 1 column on mobile (≤ 575px).</p>
+          <div class="grid-3">
+            <article class="card">
+              <span class="card-num">01 / HEADER</span>
+              <h3>Navigation Collapse</h3>
+              <p>Verify logo spacing, primary CTA fit, and horizontal alignment at 1199px, 991px, and 320px.</p>
+            </article>
+            <article class="card">
+              <span class="card-num">02 / TYPE</span>
+              <h3>Fluid Headlines</h3>
+              <p>Check wrapping, orphan lines, and vertical rhythm from 1920px ultrawide down to narrow phones.</p>
+            </article>
+            <article class="card">
+              <span class="card-num">03 / OVERFLOW</span>
+              <h3>Zero Clipping</h3>
+              <p>Spot horizontal scrollbars, crushed cards, and tight tap targets before pushing to production.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <div class="wrap footer-row">
+        <strong>amitsdesign</strong>
+        <span id="bpLabel">Viewport active</span>
+      </div>
+    </footer>
+
+    <script>
+      const readout = document.getElementById('bpReadout');
+      const label = document.getElementById('bpLabel');
+      const update = () => {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        let tier = 'Desktop';
+        if (w <= 480) tier = 'Small Phone';
+        else if (w <= 575) tier = 'Phone';
+        else if (w <= 768) tier = 'Tablet Portrait';
+        else if (w <= 991) tier = 'Tablet Landscape';
+        else if (w <= 1299) tier = 'Laptop';
+        else if (w >= 1700) tier = 'Wide Desktop';
+        readout.textContent = `${w} × ${h}px · ${tier}`;
+        label.textContent = `${tier} breakpoint (${w}px)`;
+      };
+      update();
+      window.addEventListener('resize', update);
+    </script>
+  </body>
+</html>
