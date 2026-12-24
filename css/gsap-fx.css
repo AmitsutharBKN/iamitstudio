@@ -26,12 +26,20 @@
   padding-bottom: 0.1em;
   margin-bottom: -0.1em;
 }
-.fm-char { display: inline-block; will-change: transform, opacity; }
+.fm-char { display: inline-block; }
 .hero-title .gradient-text .fm-char {
-  background: inherit;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #22D3EE;
+  background-image: linear-gradient(135deg, #3BC9DB 0%, #22D3EE 52%, #FFB547 100%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+html[data-theme-mode="light"] .hero-title .gradient-text .fm-char {
+  color: #0891B2;
+  background-image: linear-gradient(135deg, #0B7285 0%, #0891B2 58%, #D97706 100%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
 }
 
 .fm-scrub-word { display: inline-block; will-change: opacity, transform; }
@@ -1105,7 +1113,9 @@ html[data-theme-mode="light"] .footer-bottom-bar {
 .gradient-text,
 .ad-logo-italic,
 .ldr-brand .ldr-accent {
-  background: linear-gradient(135deg, #3BC9DB 0%, #22D3EE 52%, #FFB547 100%) !important;
+  color: #22D3EE;
+  background-color: transparent !important;
+  background-image: linear-gradient(135deg, #3BC9DB 0%, #22D3EE 52%, #FFB547 100%) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
@@ -1113,7 +1123,9 @@ html[data-theme-mode="light"] .footer-bottom-bar {
 
 html[data-theme-mode="light"] .gradient-text,
 html[data-theme-mode="light"] .ad-logo-italic {
-  background: linear-gradient(135deg, #0B7285 0%, #0891B2 58%, #D97706 100%) !important;
+  color: #0891B2;
+  background-color: transparent !important;
+  background-image: linear-gradient(135deg, #0B7285 0%, #0891B2 58%, #D97706 100%) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
