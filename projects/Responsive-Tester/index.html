@@ -6,7 +6,7 @@
     <title>Responsive QA Tester — amitsdesign</title>
     <meta
       name="description"
-      content="LT Browser-style multi-device Responsive QA Tester by amitsdesign. Preview websites side-by-side across Desktop, Laptop, Tablet, and Mobile breakpoints."
+      content="Clean single-viewport Responsive QA Tester by amitsdesign with Android, iOS, Safari, Chrome, Firefox, and Edge device frames and 15 quick QA breakpoints."
     />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="stylesheet" href="css/styles.css" />
@@ -42,7 +42,7 @@
             type="text"
             id="urlInput"
             class="url-input"
-            placeholder="Enter website URL or localhost:3000 (blank = Demo)"
+            placeholder="Enter website URL or localhost:3000"
             autocomplete="off"
             spellcheck="false"
           />
@@ -50,15 +50,12 @@
         </form>
 
         <div class="top-actions">
-          <button type="button" class="btn" id="demoBtn" title="Load built-in demo page">
-            <span class="btn-label-hide-sm">Demo</span>
-          </button>
           <button
             type="button"
             class="btn btn-icon"
-            id="rotateAllBtn"
-            title="Rotate all viewports (Portrait / Landscape)"
-            aria-label="Rotate all viewports between portrait and landscape"
+            id="rotateBtn"
+            title="Rotate viewport (Portrait / Landscape)"
+            aria-label="Rotate viewport between portrait and landscape"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12a9 9 0 1 1-2.64-6.36" />
@@ -68,9 +65,9 @@
           <button
             type="button"
             class="btn btn-icon"
-            id="reloadAllBtn"
-            title="Reload all frames"
-            aria-label="Reload all device frames"
+            id="reloadBtn"
+            title="Reload preview"
+            aria-label="Reload current preview"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="23 4 23 10 17 10" />
@@ -92,21 +89,40 @@
         </div>
       </header>
 
-      <!-- Breakpoints & QA Controls Toolbar -->
-      <nav class="qa-toolbar" aria-label="QA breakpoint presets and viewport controls">
-        <div class="presets-wrap">
-          <span class="toolbar-label">Presets</span>
-          <div class="presets-strip" id="presetsStrip" role="group" aria-label="Quick QA breakpoint widths"></div>
-        </div>
+      <!-- Breakpoints + Device / Browser Controls Toolbar -->
+      <nav class="qa-toolbar" aria-label="QA device, browser, and breakpoint controls">
+        <div class="toolbar-row toolbar-row--top">
+          <div class="control-group">
+            <label class="toolbar-label" for="deviceSelect">Device</label>
+            <select id="deviceSelect" class="toolbar-select" aria-label="Select device preset">
+              <option value="desktop" selected>Desktop (1440×900)</option>
+              <option value="laptop">Laptop (1299×800)</option>
+              <option value="tablet">Tablet (768×1024)</option>
+              <option value="android">Android (412×915)</option>
+              <option value="ios">iOS / iPhone (390×844)</option>
+              <option value="custom">Custom Size</option>
+            </select>
+          </div>
 
-        <div class="qa-controls-right">
+          <div class="control-group">
+            <label class="toolbar-label" for="browserSelect">Browser</label>
+            <select id="browserSelect" class="toolbar-select" aria-label="Select browser frame style">
+              <option value="chrome" selected>Chrome</option>
+              <option value="safari">Safari</option>
+              <option value="firefox">Firefox</option>
+              <option value="edge">Edge</option>
+              <option value="ios-safari">iOS Safari</option>
+              <option value="android-chrome">Android Chrome</option>
+            </select>
+          </div>
+
           <form class="custom-size-form" id="customSizeForm" aria-label="Set custom viewport size">
             <label class="sr-only" for="customWidth">Custom width in pixels</label>
             <input type="number" id="customWidth" class="dim-input" min="240" max="3840" value="1440" />
             <span class="dim-x" aria-hidden="true">×</span>
             <label class="sr-only" for="customHeight">Custom height in pixels</label>
             <input type="number" id="customHeight" class="dim-input" min="240" max="3840" value="900" />
-            <button type="submit" class="btn" title="Apply custom width and height to selected frame">Set</button>
+            <button type="submit" class="btn" title="Apply custom width and height">Set</button>
           </form>
 
           <div class="zoom-group" role="group" aria-label="Zoom controls">
@@ -122,10 +138,11 @@
             </select>
             <button type="button" class="btn btn-icon" id="zoomInBtn" aria-label="Zoom in" title="Zoom in">+</button>
           </div>
+        </div>
 
-          <button type="button" class="btn" id="addDeviceBtn" aria-haspopup="dialog" aria-controls="addModal">
-            + Add Device
-          </button>
+        <div class="presets-wrap">
+          <span class="toolbar-label">Presets</span>
+          <div class="presets-strip" id="presetsStrip" role="group" aria-label="Quick QA breakpoint widths"></div>
         </div>
       </nav>
 
@@ -133,66 +150,32 @@
       <div class="notice-banner" id="noticeBanner" role="status" hidden>
         <div class="notice-text">
           <strong id="noticeUrlText">External preview active</strong>
-          <span>— If a frame appears blank, that site blocks iframes via <code>X-Frame-Options</code> / CSP.</span>
+          <span>— If blank, the site blocks iframes via <code>X-Frame-Options</code> / CSP.</span>
         </div>
         <div class="notice-actions">
-          <a class="notice-link" id="noticeOpenLink" href="./demo.html" target="_blank" rel="noopener noreferrer">Open in new tab</a>
-          <button type="button" class="btn" id="noticeDemoBtn">Use Demo Page</button>
+          <a class="notice-link" id="noticeOpenLink" href="" target="_blank" rel="noopener noreferrer">Open in new tab</a>
           <button type="button" class="btn btn-icon btn-sm" id="noticeDismissBtn" aria-label="Dismiss notice">×</button>
         </div>
       </div>
 
-      <!-- Multi-Device Preview Workspace -->
-      <main class="workspace" id="workspace" aria-label="Side-by-side responsive preview canvas">
-        <div class="stage-row" id="stageRow"></div>
+      <!-- Single Focused Preview Workspace -->
+      <main class="workspace" id="workspace" aria-label="Single viewport responsive preview canvas">
+        <div class="single-stage" id="singleStage"></div>
       </main>
 
       <!-- Compact Status Bar -->
       <footer class="statusbar">
         <div class="status-left">
-          <span class="status-target">Active Frame: <strong id="targetLabel">Desktop (1440 × 900px)</strong></span>
-          <span id="frameCount">4 frames</span>
+          <span class="status-target"><strong id="targetLabel">Desktop · Chrome · 1440 × 900px</strong></span>
+          <span id="orientationLabel">Landscape</span>
         </div>
         <div class="status-right">
           <span>Scale: <strong id="zoomReadout">Fit</strong></span>
-          <span>Click any frame header to target presets</span>
+          <span>Frame preview uses your browser engine</span>
         </div>
       </footer>
 
       <div class="sr-only" id="statusLive" aria-live="polite"></div>
-    </div>
-
-    <!-- Add Device Dialog -->
-    <div class="modal-backdrop" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle" hidden>
-      <div class="modal-card">
-        <div class="modal-head">
-          <h2 id="addModalTitle">Add Device Frame</h2>
-          <button type="button" class="btn btn-icon btn-sm" id="closeModalBtn" aria-label="Close dialog">×</button>
-        </div>
-
-        <div class="preset-device-list" id="presetDeviceList"></div>
-
-        <form id="addCustomForm">
-          <div class="modal-custom-row">
-            <div class="field">
-              <label for="newDeviceName">Label</label>
-              <input type="text" id="newDeviceName" placeholder="e.g. Pixel 9" maxlength="24" />
-            </div>
-            <div class="field">
-              <label for="newDeviceWidth">Width (px)</label>
-              <input type="number" id="newDeviceWidth" min="240" max="3840" value="412" />
-            </div>
-            <div class="field">
-              <label for="newDeviceHeight">Height (px)</label>
-              <input type="number" id="newDeviceHeight" min="240" max="3840" value="915" />
-            </div>
-          </div>
-          <div class="modal-foot">
-            <button type="button" class="btn" id="cancelModalBtn">Cancel</button>
-            <button type="submit" class="btn btn-primary">Add Frame</button>
-          </div>
-        </form>
-      </div>
     </div>
 
     <script src="js/app.js"></script>
